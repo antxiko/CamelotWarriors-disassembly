@@ -1,0 +1,24 @@
+# CAMEL1 y CAMEL2 juntos. El trazado sigue los saltos desde aqui; no hay ningun `jp (hl)` en los dos ficheros.
+0xA000 # tabla de saltos: once `jp` seguidos, que CAMEL2 usa como puertas (call 0xA000, 0xA003...)
+0xA003 # la llama 0xB6C7
+0xA006 # la llama 0xB6CF y 0xB8AB
+0xA009 # la llama 0xB5B0 y 0xB88E
+0xA00C # la salta 0xB712
+0xA00F # la llama 0xB55E
+0xA012 # la llama 0xB73D, 0xB742 y 0xB794
+0xA015 # la llama 0xB3D2 y la salta 0xB852
+0xA018 # la salta 0xB9D7
+0xA01B # la llama 0xB3B0 y 0xB7F8
+0xA01E # la llama 0xB6F9
+0xA021 # un xor a suelto entre la tabla y la rutina del dragon: se declara para que salga como la instruccion que es
+0xAA0E # arranca la musica; la llama tambien CAMCAR (0xCA67 y 0xCA86)
+0xAA3F # tecla del volumen, la llaman las dos rutinas de interrupcion
+0xAA70 # gancho: 0xAA2E mete esta direccion en H.TIMI (0xFD9F)
+0xAB58 # version de una voz: no la llama nadie de fuera (solo 0xABA6, al repetir)
+0xAB74 # gancho de esa version: 0xAB63 lo mete en H.TIMI
+0xB000 # tabla de saltos: catorce `jp`
+0xB003 # la llama 0xC2ED
+0xB006 # nadie la usa: dibuja_sala llama directamente a 0xB230
+0xB230 # destino de 0xB006
+0xB550 # aqui entra CAMCAR (0xCA83)
+0xB6D4 # detras de un `jr` que se la salta siempre: tecla de quitar las colisiones

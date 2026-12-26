@@ -1,0 +1,94 @@
+= ===== El cargador: pantalla de carga, RAM en la pagina 1, los dos ficheros del juego y la rueda carga - partida =====
+@L_C9DA cargador | aqui entra BLOAD"CAS:",R
+ld sp,f300 > la pila, debajo de las variables del BASIC
+call L_CA97 > primer fichero: CABE, la pantalla de carga
+ld a,02 > SCREEN 2
+ld hl,f3e9 > FORCLR
+ld (hl),0f > tinta blanca
+ld (hl),01 > fondo negro
+ld (hl),01 > borde negro
+ld c,01 > registro 1 del VDP
+ld b,e2 > pantalla puesta, interrupcion y sprites de 16x16
+ld c,02 > registro 2
+ld b,06 > tabla de nombres en 0x1800
+ld c,05 > registro 5
+ld b,36 > atributos de sprite en 0x1B00
+call L_CA0D > la pantalla de carga, ya colocada
+jr L_CA39 > a buscar RAM
+@L_CA0D pinta_carga | las formas de una vez y los colores repetidos ocho veces
+ld hl,cb00 > donde ha quedado CABE
+ld de,0000 > tabla de formas
+ld bc,1800 > 6144 bytes
+ld hl,2000 > tabla de colores
+ld bc,0300 > 768 casillas
+ld de,e300 > un color por casilla
+@L_CA22 pinta_carga_color | 
+push bc > casillas que faltan
+ld bc,0008 > las ocho lineas de la casilla, iguales
+ld a,(de) > el color
+add hl,bc > casilla siguiente
+@L_CA39 busca_ram | prueba RAM en 0x4000 en las ranuras primarias 1, 2 y 3
+in a,(a8) > que ranura tiene cada pagina
+ld b,a > para volver a empezar desde aqui
+set 2,a > pagina 1 en la ranura 1
+ld hl,55aa > 
+ld (4000),hl > escribe
+ld de,(4000) > y lee
+rst 20 > si coincide, es RAM
+set 3,b > pagina 1 en la ranura 2
+ld (4000),hl > 
+rst 20 > 
+ld a,b > 
+set 2,a > pagina 1 en la ranura 3, ya sin probar
+@L_CA61 carga_juego | 
+call L_CA97 > CAMEL1, a 0x4100
+call L_CA97 > CAMEL2, a 0xA000
+call L_AA0E > la musica, con la pantalla de carga puesta
+@L_CA6A rueda | menu, partida y, al acabar, la pantalla de carga otra vez
+ld hl,2000 > 
+ld bc,1800 > 
+ld a,10 > todo negro
+ld bc,1800 > 
+ld a,00 > y sin formas
+ld sp,f300 > el juego sale con ret desde cualquier sitio: la pila, de nuevo
+call L_B550 > menu y partida: vuelve sin vidas, con F1 o al acabar la demostracion
+call L_AA0E > 
+call 0069 > quita los sprites
+call L_CA0D > 
+ld b,64 > 100 vueltas de dos cuadros
+@L_CA91 rueda_espera | 
+jr L_CA6A > 
+@L_CA97 carga_fichero | un fichero BIN de la cinta, sin mirar el nombre
+ld (c9d0),sp > por si hay error
+call L_CAAE > se salta la cabecera
+call L_CAC7 > las direcciones: HL = largo, DE = destino
+@L_CAA1 carga_bytes | 
+call L_CAE7 > 
+ld (de),a > 
+dec hl > 
+jp 00e7 > para la cinta
+@L_CAAE carga_cabecera | busca diez 0xD0 seguidos, la marca de los BIN
+ld c,d0 > 
+@L_CAB0 carga_marca | 
+ld b,0a > diez
+@L_CAB5 carga_marca_bucle | 
+jr nz,L_CAB0 > uno distinto: vuelta a contar
+ld b,06 > las seis letras del nombre
+@L_CABF carga_nombre | las lee y las tira
+@L_CAC7 carga_direcciones | principio, final y ejecucion
+ld b,03 > tres palabras
+@L_CACC carga_palabra | 
+ld l,a > primero el byte bajo
+push hl > 
+pop bc > la de ejecucion no se usa
+pop hl > final
+pop de > principio
+sbc hl,de > 
+inc hl > largo
+@L_CADF cinta_marca | espera el tono de guia
+@L_CAE7 cinta_byte | un byte en A
+@L_CAED cinta_mira_error | 
+jr c,L_CAF3 > 
+@L_CAF3 cinta_error | para la cinta y se vuelve a la llamada, como si hubiera cargado
+ld sp,(c9d0) > 
+D 0xCAFB 0xCB00 resto_CAFB Cinco bytes de sobra, detras del ultimo ret

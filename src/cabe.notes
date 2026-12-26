@@ -1,0 +1,6 @@
+# Lo monta tools/anota.py con src/cabe.mano y src/variables.txt: no tocar a mano
+D 0xCB00 0xE300 carga_formas Las formas de la pantalla de carga: 6144 bytes, 32 casillas por 24 filas y 8 lineas por casilla. CAMCAR las lleva a la VRAM 0 (0xCA0D)
+F 0xCB00 8
+D 0xE300 0xE600 carga_colores Un solo color por casilla de 8x8, 768 en total: tinta en los cuatro bits altos y papel en los bajos. CAMCAR lo repite en las ocho lineas (0xCA1F). En SCREEN 2 cada linea puede llevar el suyo; aqui no se usa, igual que en la pantalla del Spectrum
+F 0xE300 32
+D 0xE600 0xE601 carga_sobra Un byte que sobra: la pantalla acaba en 0xE5FF y el fichero en 0xE600

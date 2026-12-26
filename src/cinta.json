@@ -1,0 +1,68 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200d0000006d616b655453582076302e3862",
+   "info": "META TSX.RIPPER = makeTSX v0.8b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200d000000424c4f4144224341533a222c52",
+   "info": "META TSX.LOAD = BLOAD\"CAS:\",R"
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020204800000043616d656c6f742057617272696f7273202831393836292844696e616d6963292845532928436c616d2063617365295b215d5b424c4f4144274341532d272c525d5b76302e38625d",
+   "info": "META TOSEC.NAME = Camelot Warriors (1986)(Dinamic)(ES)(Clam case)[!][BLOAD'CAS-',R][v0.8b]"
+  },
+  {
+   "id": 50,
+   "head": "460009001043616d656c6f742057617272696f7273010744696e616d6963020744696e616d696303043139383604026573050467616d6506012d07012d0809436c616d2063617365",
+   "info": "ARCHIVE 0x00=Camelot Warriors | 0x01=Dinamic | 0x02=Dinamic | 0x03=1986 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=Clam case"
+  },
+  {
+   "id": 75,
+   "head": "6304d9024177b205d9022454",
+   "info": "KCS  pause=1123ms pilot=30529x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "af1cd902fe1db205d9022454",
+   "info": "KCS  pause=7343ms pilot=7678x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6104d9020078b205d9022454",
+   "info": "KCS  pause=1121ms pilot=30720x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "770fd902fd1db205d9022454",
+   "info": "KCS  pause=3959ms pilot=7677x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6b04d9020078b205d9022454",
+   "info": "KCS  pause=1131ms pilot=30720x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "d81ad902fd1db205d9022454",
+   "info": "KCS  pause=6872ms pilot=7677x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "6704d9020078b205d9022454",
+   "info": "KCS  pause=1127ms pilot=30720x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  },
+  {
+   "id": 75,
+   "head": "0000d902ff1db205d9022454",
+   "info": "KCS  pause=0ms pilot=7679x729T bit0=1458T bit1=729T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb"
+  }
+ ]
+}

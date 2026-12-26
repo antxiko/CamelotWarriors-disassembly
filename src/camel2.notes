@@ -1,0 +1,2257 @@
+# Lo monta tools/anota.py con src/camel2.mano y src/variables.txt: no tocar a mano
+B 0xA000 ===== Tabla de saltos de las rutinas sueltas (pantallas, efectos, peligros de sala) =====
+L 0xA000 salto_sonido_espada entrada de sonido_espada
+L 0xA003 salto_dragon entrada de dragon (sala 0x12)
+L 0xA006 salto_muro entrada de mueve_muro (sala 0x14)
+L 0xA009 salto_prepara_muro entrada de prepara_muro
+L 0xA00C salto_pantalla_vidas entrada de pantalla_vidas
+L 0xA00F salto_titulo entrada de titulo
+L 0xA012 salto_escalera entrada de escalera (salas 0x18 y 0x1A)
+L 0xA015 salto_mensaje entrada de mensaje_de_sala
+L 0xA018 salto_sonido_paso entrada de sonido_paso
+L 0xA01B salto_destello entrada de destello
+L 0xA01E salto_sonido_muerte entrada de sonido_muerte
+L 0xA021 dragon_borra un xor a delante de dragon; la tabla entra un byte despues
+B 0xA022 ===== El dragon de la sala 0x12: 158 pasadas quieto y luego cinco llamaradas, cada vez mas a la izquierda =====
+L 0xA022 dragon cuenta, abre la boca y echa fuego
+L 0xA040 dragon_fuego una llamarada cada dos pasadas
+L 0xA062 dragon_fase_1 
+L 0xA069 dragon_fase_2 
+L 0xA070 dragon_fase_3 
+L 0xA077 dragon_fase_4 
+L 0xA07C dragon_pinta_llama la dibuja, la colorea y mira si alcanza
+L 0xA08B dragon_color_llama 
+L 0xA0B3 dragon_sigue 
+L 0xA0B9 dragon_reposo vuelve a esperar 158 pasadas
+L 0xA0C1 sonido_paso el paso del caballero o el salto corto de la rana
+L 0xA0D6 escribe_psg_2_a_13 HL = once valores: registros 2-7 y 9-13 del PSG (el 8 no se toca)
+L 0xA0D8 escribe_psg_bucle 
+L 0xA0E3 escribe_psg_fin 
+L 0xA0FE destello suena el golpe y el borde pasa por los quince colores
+L 0xA103 destello_bucle 
+L 0xA110 pinta_bloque HL = ancho en bytes, filas y datos; DE = direccion de la VRAM
+L 0xA116 pinta_filas A filas de BC bytes desde HL a la VRAM DE
+B 0xA127 ===== El muro movil de la sala 0x14: una franja de 19 casillas por 8 filas que va y viene punto a punto =====
+L 0xA127 prepara_muro copia a RAM el dibujo que se va a mover y lo pinta de amarillo
+L 0xA12D borra_copia_muro 
+L 0xA147 lee_muro 
+L 0xA161 colorea_muro 
+L 0xA170 vuelca_muro de la copia en RAM a la pantalla
+L 0xA17E mueve_muro si toca la cabeza se muere; si no, corre un punto
+L 0xA1A6 corre_muro_derecha 
+L 0xA1B7 muro_d_fila 
+L 0xA1BB muro_d_linea 
+L 0xA1C0 muro_d_casilla 
+L 0xA1E9 corre_muro_izquierda igual, de derecha a izquierda
+L 0xA1F4 muro_i_fila 
+L 0xA1F8 muro_i_linea 
+L 0xA1FD muro_i_casilla 
+B 0xA226 ===== Las escaleras de las salas 0x18 y 0x1A: bajan en diagonal, de arriba a la izquierda a abajo a la derecha =====
+L 0xA226 escalera lo sube a la escalera, lo mueve por ella o lo baja
+L 0xA248 escalera_desde_arriba 
+L 0xA24E escalera_sala_1a 
+L 0xA25C escalera_1a_abajo 
+L 0xA262 escalera_18_abajo 
+L 0xA266 escalera_desde_abajo 
+L 0xA269 escalera_dibujos_izq 
+L 0xA26E escalera_dibujos_der 
+L 0xA271 escalera_engancha 
+L 0xA286 escalera_colgado mira si ha llegado a un extremo
+L 0xA29D escalera_suelta_der 
+L 0xA2A2 escalera_1a_extremos 
+L 0xA2B4 escalera_18_arriba 
+L 0xA2C2 escalera_1a_arriba 
+L 0xA2CE escalera_suelta_izq 
+L 0xA2D1 escalera_suelta 
+L 0xA2E3 escalera_tercer_sprite 
+L 0xA2F6 escalera_mando por la escalera solo valen derecha e izquierda
+L 0xA322 escalera_baja 
+L 0xA340 escalera_gira_izq 
+L 0xA348 escalera_gira_der 
+L 0xA34F escalera_pon_x la x a los dos sprites
+L 0xA35B escalera_pon_y la y, el segundo 16 puntos mas abajo
+L 0xA369 escalera_anima cambia de dibujo cada dos pasos
+L 0xA380 escalera_postura_0 
+L 0xA386 escalera_pon_dibujo 
+L 0xA3D8 sonido_muerte barrido hacia el grave en dos canales
+L 0xA3E0 sonido_muerte_paso 
+L 0xA3E5 sonido_muerte_espera 
+B 0xA401 ===== Pantallas de texto =====
+L 0xA401 pantalla_vidas "VIDAS:" y las que quedan, y espera una tecla
+L 0xA437 espera_tecla vacia el teclado y espera una pulsacion
+L 0xA43D titulo menu de mando y creditos; sin tecla en unos 15 segundos, demostracion
+L 0xA4CB titulo_espera 
+L 0xA4E0 titulo_cursores 
+L 0xA4E3 titulo_joystick 
+L 0xA4E5 titulo_mando 
+L 0xA4E9 mensaje_de_sala el texto de cada objeto, o el del final
+L 0xA52B mensaje_de_objeto cada mundo guarda su objeto en una sala
+L 0xA53C mensaje_fuego 
+L 0xA559 mensaje_espejo 
+L 0xA576 mensaje_elixir 
+L 0xA593 mensaje_voz 
+L 0xA5B0 escribe_texto HL = letras acabadas en 0xFF
+L 0xA5C0 busca_letra A = letra (1 = A); deja en HL sus 16 bytes
+L 0xA5C9 busca_letra_suma 
+L 0xA5CD pinta_letra mitad de arriba, mitad de abajo y avanza una casilla
+L 0xA5ED colorea_texto cuenta las letras y pinta dos filas de color
+L 0xA5F2 cuenta_letras 
+L 0xA61C sonido_espada barrido rapido al sacar y al guardar la espada
+L 0xA624 sonido_espada_paso 
+L 0xA629 sonido_espada_espera 
+B 0xAA0E ===== La musica: tres voces de (periodo, duracion), colgadas de la interrupcion =====
+L 0xAA0E arranca_musica pone las tres voces al principio y engancha musica_int
+L 0xAA3F tecla_volumen la M sube y baja el volumen entre 1 y 15
+L 0xAA55 pon_volumen los tres canales a la vez
+L 0xAA5F volumen_baja llego arriba: desde ahora baja
+L 0xAA65 volumen_resta 
+L 0xAA70 musica_int gancho H.TIMI: una pasada cada dos cuadros
+L 0xAACB musica_voz_b 
+L 0xAB11 musica_voz_c 
+L 0xAB57 musica_fin 
+B 0xAB58 ===== Otra version de lo mismo, de una sola voz. Nada de la cinta la llama =====
+L 0xAB58 arranca_musica_1voz sin llamadas: solo se vuelve a llamar a si misma al acabar
+L 0xAB74 musica_1voz_int el gancho de arranca_musica_1voz
+B 0xB000 ===== Tabla de saltos del motor de salas =====
+L 0xB000 salto_carga_sala entrada de carga_sala
+L 0xB003 salto_espada_da entrada de espada_da
+L 0xB006 salto_coloca_enemigos entrada de coloca_enemigos
+L 0xB009 salto_pon_y entrada de pon_y_enemigo
+L 0xB00C salto_pon_x entrada de pon_x_enemigo
+L 0xB00F salto_sonido_salto entrada de sonido_salto
+L 0xB012 salto_tono_salto entrada de tono_salto
+L 0xB015 salto_coge_objeto entrada de coge_objeto
+L 0xB018 salto_repone_objetos entrada de repone_objetos
+L 0xB01B salto_sube_burbuja entrada de sube_burbuja
+L 0xB01E salto_final entrada de final_telefono
+L 0xB021 salto_ensena_sprites entrada de ensena_sprites
+L 0xB024 salto_pinta_filas entrada de pinta_filas_2
+L 0xB027 salto_carga_sala_a carga la sala que venga en A
+L 0xB02A carga_sala carga y dibuja la sala actual
+L 0xB02D carga_sala_a A = numero de sala
+L 0xB038 busca_sala 
+L 0xB07E dibuja_sala copia la descripcion y pinta sus bloques
+L 0xB0A5 dibuja_formas 8 bytes por bloque: dibujo, VRAM, paso, repeticiones y color
+L 0xB0D6 dibuja_colores la misma lista otra vez, ahora la tabla de colores
+L 0xB114 pon_atributos 
+L 0xB138 carga_sprites uno detras de otro
+L 0xB17A esconde_sprites 
+L 0xB18C apaga_color_sprites los sprites 2 a 5, transparentes: con cuatro en la misma linea, el VDP no pinta los siguientes
+L 0xB198 pinta_repetido un bloque A veces, sumando el paso cada vez
+L 0xB1B2 pinta_filas_2 como pinta_filas: A filas de BC bytes
+L 0xB1C3 colorea_repetido el color de un bloque, A veces
+L 0xB1D6 colorea_filas todas las casillas del bloque con el mismo color
+L 0xB1E7 espada_da esta la punta de la espada encima del enemigo
+L 0xB223 espada_da_izq 
+L 0xB22A espada_acierta_si 
+L 0xB230 coloca_enemigos de la lista de la sala a la tabla de sprites
+L 0xB23D coloca_enemigo 
+L 0xB26B pon_color_enemigo 
+L 0xB26F pon_color_bucle 
+L 0xB276 pon_y_enemigo A = y; C = sprites: dos a la misma altura y dos 16 mas abajo
+L 0xB28B pon_x_enemigo A = x; C = sprites: en damero, 16 puntos entre columnas
+L 0xB2A4 sonido_salto carga el tono del salto
+L 0xB2B2 sonido_salto_bucle 
+L 0xB2BD tono_salto sube o baja 3 el periodo en cada paso del salto
+L 0xB2ED tono_b_grave 
+L 0xB2EE tono_b_pon 
+L 0xB32E tono_c_grave 
+L 0xB32F tono_c_pon 
+L 0xB354 coge_objeto toca el objeto de este mundo?
+L 0xB368 objeto_fuego 
+L 0xB374 objeto_espejo 
+L 0xB380 objeto_elixir 
+L 0xB38C objeto_voz 
+L 0xB398 objeto_tocado se reconoce por el color que hay bajo el personaje
+L 0xB3A3 objeto_cogido 
+L 0xB3C2 ensena_sprites quita el 0xD0 que los apagaba
+L 0xB3CA ensena_mensaje sin sprites, el texto, y espera una tecla
+L 0xB3DB repone_objetos al empezar partida, los cuatro en su sitio
+L 0xB3E0 borra_fichas 
+L 0xB3FA final_telefono sala 0x1E: suena el telefono junto a la cama
+L 0xB401 final_color 
+L 0xB414 final_timbrazo 
+L 0xB41A final_ring 
+L 0xB451 borra_ring 
+L 0xB45F timbre cinco pitidos y una pausa
+L 0xB46C espera_cuadros B cuadros
+L 0xB488 sube_burbuja salas 4 y 0x10: una burbuja sale del agua cada 40 pasadas
+L 0xB4A7 burbuja_parpadea cada tres pasadas cambia de dibujo
+L 0xB4C9 burbuja_dibujo_4 
+L 0xB4D2 burbuja_otro_dibujo 
+L 0xB4D4 burbuja_pon_dibujo 
+L 0xB4D7 burbuja_sube sale por debajo de la pantalla, 0xD1, y sube
+L 0xB4E8 burbuja_choca compara con el personaje
+L 0xB526 burbuja_nueva sus cuatro bytes de atributos
+L 0xB533 burbuja_pon 
+B 0xB550 ===== La partida =====
+L 0xB550 empieza desde el cargador: menu, y partida o demostracion
+L 0xB580 entra_en_sala bucle de salas: se vuelve aqui al cambiar de sala y al morir
+L 0xB5C5 sala_sin_musica 
+L 0xB5D1 prepara_sala 
+L 0xB5F5 tras_la_sala por que se ha salido del bucle
+L 0xB60D estrena_sala el caballero, donde diga la sala
+L 0xB639 pinta_personaje caballero o rana, con sus dibujos cargados
+L 0xB647 pinta_caballero 
+L 0xB66A carga_caballero 
+L 0xB66D ensena_y_juega 
+B 0xB670 ===== El bucle de juego: una pasada =====
+L 0xB670 bucle mando, enemigos, peligros, objetos, salidas y movimiento
+L 0xB69F centro_izq 
+L 0xB6A5 centro_clavado en el centro el personaje se queda quieto y corre el suelo
+L 0xB6AD enemigos_y_peligros 
+L 0xB6D4 tecla_colisiones el jr de antes la salta: una tecla quitaba las colisiones y otra las ponia
+L 0xB6EC mira_muerte 
+L 0xB715 sigue_vivo 
+L 0xB774 espada_1 
+L 0xB779 espada_2_y_3 
+L 0xB77C caballero_se_mueve 
+L 0xB794 sigue_escalera 
+L 0xB79A rana_se_mueve 
+L 0xB7B2 siguiente_sala la demostracion pasa a la sala de al lado
+L 0xB7C1 musica_si_hace_falta solo la arranca si no sonaba ya
+L 0xB7CE ajusta_alturas A = sala. Donde se busca el techo y el suelo
+L 0xB7ED ajusta_pies 
+L 0xB7F2 ajusta_cabeza 
+L 0xB7F8 vuelve_rana el altar de Merlin, sala 2
+L 0xB811 rana_mira_izq 
+L 0xB813 rana_pon_dibujo 
+L 0xB816 pinta_rana carga sus dibujos y sus cuatro sprites
+L 0xB83B rana_color 
+L 0xB842 sala_final dos segundos, el telefono, la musica y el mensaje
+L 0xB84C final_espera 
+L 0xB855 borra_variables B variables desde mira_izq
+L 0xB858 borra_variables_bucle 
+B 0xB85E ===== La demostracion: ensena las salas una detras de otra, sin personaje =====
+L 0xB85E demostracion 40 pasadas de cada sala
+L 0xB87E demo_sin_caballero 
+L 0xB891 demo_pasada 
+L 0xB8BC toca_agua el color 0x40, azul oscuro, mata al caballero pero no a la rana
+B 0xB8D9 ===== El mando =====
+L 0xB8D9 lee_mando direccion y boton
+L 0xB91B mando_nada 
+L 0xB926 mando_direccion 
+L 0xB94A mando_derecha 
+L 0xB95C carga_dibujos HL = los 31 sprites del caballero mirando a un lado
+L 0xB965 mando_espera sin direccion: la pasada dura lo mismo
+L 0xB96A mando_rana 
+L 0xB981 mando_rana_der 
+B 0xB98D ===== Andar =====
+L 0xB98D anda_derecha un punto por pasada, o corre el suelo si esta en el centro
+L 0xB9A1 anda_derecha_x 
+L 0xB9AD anda_derecha_fin 
+L 0xB9B9 anda_derecha_pared 
+L 0xB9BF anima_paso cambia de postura cada dos pasadas
+L 0xB9D5 anima_paso_0 al volver a la primera, suena
+L 0xB9DA sigue_andando cada dos pasadas mira si se ha soltado la direccion
+L 0xB9FA para_de_andar 
+L 0xBA05 sigue_derecha 
+L 0xBA0C sigue_izquierda 
+L 0xBA13 anda_izquierda 
+L 0xBA27 anda_izquierda_x 
+L 0xBA33 anda_izquierda_fin 
+L 0xBA3F anda_izquierda_pared 
+L 0xBA45 pon_dibujo_caballero cabeza, torso y piernas: tres dibujos seguidos
+L 0xBA60 pon_x_caballero los tres sprites en la misma x
+L 0xBA78 pon_y_caballero cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+B 0xBA90 ===== El suelo que corre en las salas 3, 6, 0x0F, 0x11 y 0x1B =====
+L 0xBA90 corre_suelo_izq el personaje anda a la derecha: cinco filas corren un punto a la izquierda
+L 0xBADA lee_suelo la copia ya esta hecha si tiene_suelo vale 1
+L 0xBAE7 lee_hierba 
+L 0xBAF4 rota_izquierda da la vuelta: lo que sale por un lado entra por el otro
+L 0xBB00 rota_izq_fila 
+L 0xBB04 rota_izq_linea 
+L 0xBB0F rota_izq_casilla 
+L 0xBB2C rota_fin 
+L 0xBB38 devuelve_suelo 
+L 0xBB46 corre_suelo_der lo mismo andando a la izquierda
+L 0xBB90 rota_derecha 
+L 0xBB99 rota_der_fila 
+L 0xBBA0 rota_der_linea 
+L 0xBBAD rota_der_casilla 
+B 0xBBCC ===== La espada =====
+L 0xBBCC saca_espada apunta hacia donde miraba y cambia de postura
+L 0xBBDF espada_sale 0x30, 0x3C y 0x48
+L 0xBBF8 espada_fuera 
+L 0xBBFE ensena_hoja el sprite 11, delante del caballero
+L 0xBC1C hoja_izq 
+L 0xBC1F hoja_pon 
+L 0xBC2E espera_boton con el boton apretado la espada sigue fuera
+L 0xBC40 espada_vuelve 
+L 0xBC59 espada_guardada 
+L 0xBC66 esconde_hoja 
+B 0xBC6E ===== El salto =====
+L 0xBC6E empieza_salto 40 pasos sacados de una tabla
+L 0xBC88 empieza_salto_2 
+L 0xBC91 paso_de_salto C = avance en x, B = subida en y; vuelve con M si sube
+L 0xBCB2 salta tres fases: agacharse, volar y caer de pie
+L 0xBCD6 salta_en_el_aire 
+L 0xBD06 ajusta_a_casilla deja los pies justo encima de la fila
+L 0xBD13 salta_espera 
+L 0xBD18 salta_avanza 
+L 0xBD30 salta_izq 
+L 0xBD4A salta_izq_x 
+L 0xBD54 salta_corta techo y pared a la vez: se acaba el salto
+L 0xBD59 acaba_salto 
+L 0xBD6A salta_izq_techo 
+L 0xBD78 salta_izq_pared 
+L 0xBD82 salta_der 
+L 0xBD8E salta_der_mueve 
+L 0xBDA8 salta_der_x 
+L 0xBDB2 salta_der_techo 
+L 0xBDC1 salta_der_pared 
+L 0xBDCC busca_suelo_saltando 
+L 0xBDE4 suelo_saltando 
+L 0xBDF4 alarga_caida vuelve cinco pasos atras en la tabla
+B 0xBE04 ===== Choques con el fondo: se mira el color de los puntos de la pantalla. Papel 0 no estorba =====
+L 0xBE04 prueba_izquierda 
+L 0xBE21 prueba_izq_rana 
+L 0xBE2B prueba_izq_empieza 
+L 0xBE30 prueba_izq_punto 
+L 0xBE4A prueba_derecha 
+L 0xBE67 prueba_der_rana 
+L 0xBE78 prueba_der_empieza 
+L 0xBE7D prueba_der_punto 
+L 0xBE97 prueba_suelo en_el_aire = 1 si no hay nada bajo los pies
+L 0xBEAC prueba_suelo_rana 
+L 0xBEB1 prueba_suelo_empieza 
+L 0xBEBD prueba_suelo_punto 
+L 0xBED2 prueba_techo 
+L 0xBEE7 prueba_techo_empieza 
+L 0xBEF1 prueba_techo_punto 
+L 0xBF07 color_del_punto A = color de la casilla en x = C, y = E; lo apunta en color_pisado
+B 0xBF29 ===== Caer sin haber saltado =====
+L 0xBF29 cae tres puntos por pasada
+L 0xBF55 cae_caballero 
+L 0xBF5D cae_baja 
+L 0xBF79 cae_pinta 
+L 0xBF89 cae_pinta_rana 
+L 0xBF8D cae_llega 
+L 0xBF98 aterriza 
+L 0xBFAC aterriza_rana 
+L 0xBFB3 aterriza_silencio corta el sonido de caer
+L 0xBFCE espera_a A por diez vueltas
+L 0xBFCF espera_a_fuera 
+L 0xBFD2 espera_a_dentro 
+L 0xC07F carga_salidas copia a su sitio la ficha de la sala
+L 0xC08A busca_salidas 
+L 0xC090 copia_salidas 
+B 0xC0AF ===== La rana =====
+L 0xC0AF rana_derecha como anda_derecha
+L 0xC0C3 rana_derecha_x 
+L 0xC0CF rana_derecha_fin 
+L 0xC0DB rana_derecha_pared 
+L 0xC0E1 anima_rana dos posturas a cada lado
+L 0xC0FC anima_rana_der_0 
+L 0xC101 anima_rana_izq 
+L 0xC109 anima_rana_izq_0 
+L 0xC10E rana_sigue_andando como sigue_andando
+L 0xC12E rana_para 
+L 0xC138 rana_sigue_der 
+L 0xC13F rana_sigue_izq 
+L 0xC146 rana_izquierda 
+L 0xC15A rana_izquierda_x 
+L 0xC166 rana_izquierda_fin 
+L 0xC172 rana_izquierda_pared 
+L 0xC178 pon_dibujo_rana cuatro dibujos seguidos
+L 0xC183 pon_dibujo_rana_bucle 
+L 0xC18C pon_x_rana dos columnas de 16 puntos
+L 0xC1A8 pon_y_rana dos filas de 16 puntos
+B 0xC1C4 ===== Dibujos de fondo que se mueven =====
+L 0xC1C4 anima_fondo plantas, antorchas y velas: hasta dos por sala
+L 0xC1D0 anima_primero 
+L 0xC1F4 anima_cuadro_b 
+L 0xC1FA anima_va 
+L 0xC1FD anima_de_cuatro 
+L 0xC20F anima_4_b 
+L 0xC217 anima_4_c 
+L 0xC21F anima_4_d 
+L 0xC225 anima_4_va 
+L 0xC228 anima_segundo cada dos pasadas
+L 0xC245 anima_segundo_b 
+L 0xC24B pinta_cuadro HL = dibujo, DE = donde; antes mira si toca al personaje
+B 0xC257 ===== Los enemigos =====
+L 0xC257 mueve_enemigos en las salas de suelo fijo, todos
+L 0xC264 mueve_enemigo 
+L 0xC274 siguiente_enemigo 
+L 0xC27E pasos_enemigo tantos pasos por pasada como su velocidad
+L 0xC281 pasos_enemigo_bucle 
+L 0xC289 paso_enemigo anima, choca y mueve un punto
+L 0xC2AD anima_vaiven adelante y atras por los cuadros
+L 0xC2C2 anima_vaiven_sube 
+L 0xC2D4 anima_primer_cuadro 
+L 0xC2D8 choca_enemigo 
+L 0xC2F7 quita_enemigo sus sprites, fuera de la pantalla hasta que se vuelva a entrar
+L 0xC2FF quita_enemigo_bucle 
+L 0xC306 dibuja_enemigo dibujo = base + (cuadro - 1) x 4 por sprite
+L 0xC31E enemigo_cuadro 
+L 0xC321 enemigo_mueve 
+L 0xC33D enemigo_suma 
+L 0xC349 enemigo_da_vuelta 
+L 0xC34F enemigo_vuelve 
+L 0xC356 enemigo_resta 
+L 0xC362 enemigo_da_vuelta_2 
+L 0xC366 cambia_dibujos cada sentido tiene los suyos: se intercambian
+L 0xC373 enemigo_pon en x o en y
+L 0xC380 pon_dibujo_enemigo C sprites con dibujos seguidos
+L 0xC39F cambia_dibujos_diagonal carga los dibujos del otro lado encima
+L 0xC3AE cambia_dibujos_diag_2 
+L 0xC3C0 enemigo_diagonal rebota en un rectangulo; cuatro sentidos
+L 0xC3EB diagonal_3 
+L 0xC3FB diagonal_1 
+L 0xC40B diagonal_2 
+L 0xC41B diagonal_pon_3 
+L 0xC425 diagonal_pon_4 
+L 0xC42F diagonal_pon_1 
+L 0xC439 diagonal_pon_2 
+L 0xC443 diagonal_mueve 
+L 0xC454 iguala_ritmo si el personaje no se mueve, gasta el tiempo que ahorra
+L 0xC469 iguala_ritmo_2 
+L 0xC471 iguala_fuera 
+L 0xC474 iguala_dentro 
+B 0xC47D ===== El salto de la rana =====
+L 0xC47D salta_rana las mismas tres fases que salta
+L 0xC49F salta_rana_aire 
+L 0xC4CA postura_rana B = dibujo a la derecha, C = a la izquierda
+L 0xC4D3 postura_rana_izq 
+L 0xC4D4 postura_rana_pon 
+L 0xC4DC ajusta_rana_a_casilla 
+L 0xC4E9 salta_rana_espera 
+L 0xC4EE salta_rana_avanza 
+L 0xC506 rana_salta_izq 
+L 0xC520 rana_salta_izq_x 
+L 0xC52B rana_izq_techo 
+L 0xC53B rana_izq_pared 
+L 0xC546 rana_salta_der 
+L 0xC552 rana_salta_der_mueve 
+L 0xC56C rana_salta_der_x 
+L 0xC576 rana_der_techo 
+L 0xC586 rana_der_pared 
+L 0xC591 busca_suelo_rana 
+B 0xC5AB ===== Los enemigos de las salas de suelo movil: cruzan la pantalla de uno en uno =====
+L 0xC5AB enemigos_de_paso cual sale lo decide el reloj del MSX
+L 0xC5CA suelta_primero 
+L 0xC5E7 lleva_primero 
+L 0xC607 lleva_primero_izq 
+L 0xC612 suelta_segundo 
+L 0xC62F lleva_segundo 
+L 0xC654 lleva_segundo_izq 
+L 0xC65F quita_primero 
+L 0xC667 quita_segundo 
+L 0xC66F atributos_enemigo CALATR: HL = atributos del sprite (IX+5)
+B 0xC675 ===== Salir de la sala =====
+L 0xC675 mira_salidas por cada borde, a la sala que diga la ficha
+L 0xC687 mira_borde_der 
+L 0xC6B4 mira_borde_abajo 
+L 0xC6BC sale_izquierda 
+L 0xC6C6 sale_izquierda_2 
+L 0xC6CF sale_arriba 
+L 0xC6D9 sale_derecha 
+L 0xC6E3 sale_abajo 
+L 0xC6EB cambia_sala 
+L 0xC6F7 toca_personaje HL = atributos del enemigo
+L 0xC723 toca_rana 
+L 0xC739 toca_si 
+L 0xC73F guarda_estado 25 variables y los registros 2 a 13 del PSG
+L 0xC750 guarda_psg 
+L 0xC754 guarda_psg_sig 
+L 0xC760 repone_psg 
+L 0xC765 escribe_psg HL = registros 2 a 13, sin el 8
+L 0xC769 escribe_psg_sig 
+L 0xC774 reanuda_sala tras morir: tal como se entro en la sala
+L 0xC7AC reanuda_sonido 
+L 0xC7AF reanuda_juego 
+L 0xC7B5 toca_dibujo el dibujo animado mata: D = fila, E = x, A = filas, C = ancho
+L 0xC7E8 toca_dibujo_rana 
+L 0xC7F9 toca_dibujo_x 
+L 0xC80A toca_dibujo_no 
+B 0xC80F ===== Los altares: el color 0x41 =====
+L 0xC80F toca_altar con el objeto del mundo cogido, pasa al siguiente
+L 0xC82B altar_merlin 
+L 0xC839 altar_neptuno 
+L 0xC840 altar_dragon 
+L 0xC845 altar_paga 
+D 0xA0E8 0xA0F3 psg_paso Registros 2 a 7 y 9 a 13 del PSG para el paso del caballero. El mezclador, 0xCE, deja ruido en los canales B y C, con envolvente
+F 0xA0E8 11
+D 0xA0F3 0xA0FE psg_paso_rana Lo mismo para la rana
+F 0xA0F3 11
+D 0xA396 0xA3D8 llama_dragon La llamarada: 32 bytes de ancho (4 casillas) por 2 filas
+F 0xA396 2,8
+D 0xA646 0xA651 psg_espada Registros 2 a 7 y 9 a 13 para sonido_espada
+F 0xA646 11
+D 0xA651 0xA65A txt_vidas "VIDAS:" y dos espacios. En los textos la A es 1, el espacio 0x1B, el 0 es 0x1C y acaban en 0xFF
+F 0xA651 9
+D 0xA65A 0xA670 txt_fuego "EL FUEGO QUE NO QUEMA"
+F 0xA65A 22
+D 0xA670 0xA68A txt_espejo "EL ESPEJO DE LA SABIDURIA"
+F 0xA670 26
+D 0xA68A 0xA69F txt_elixir "EL ELIXIR DE LA VIDA"
+F 0xA68A 21
+D 0xA69F 0xA6B4 txt_voz "LA VOZ DE OTRO MUNDO"
+F 0xA69F 21
+D 0xA6B4 0xA6D0 txt_final_1 "NO TEMAS JOHNY SOLO HA SIDO"
+F 0xA6B4 28
+D 0xA6D0 0xA6E7 txt_final_2 "UNA HORRIBLE PESADILLA"
+F 0xA6D0 23
+D 0xA6E7 0xA6F2 txt_cursores "1:CURSORES"
+F 0xA6E7 11
+D 0xA6F2 0xA6FD txt_joystick "2:JOYSTICK"
+F 0xA6F2 11
+D 0xA6FD 0xA718 txt_version "VERSION MSX REALIZADA POR:"
+F 0xA6FD 27
+D 0xA718 0xA737 txt_autores "ELIAS CAMINA Y GERVASIO MARCOS"
+F 0xA718 31
+D 0xA737 0xA74D txt_dinamic "(C) DINAMIC SOFT 1986"
+F 0xA737 22
+D 0xA74D 0xA9CD letras Cuarenta letras de 8x16 puntos: de la A a la Z sin la W, dos puntos, espacio, 0-9, la W y los parentesis
+F 0xA74D 16
+D 0xA9CD 0xA9D8 psg_muerte Registros 2 a 7 y 9 a 13 para sonido_muerte
+F 0xA9CD 11
+D 0xA9D8 0xAA00 resto_A9D8 Restos: parejas 07 xx que crecen, y ceros. No las lee nada de lo trazado
+D 0xAA00 0xAA0E variables_musica Punteros de las tres voces, lo que le queda a cada nota, los tres volumenes, el sentido de la tecla M y el divisor
+F 0xAA00 w3,3,3,1,1
+D 0xABCF 0xAC00 resto_ABCF Restos de otro programa: instrucciones sueltas que llaman a direcciones que aqui son musica o relleno
+D 0xAC00 0xACA0 mus_a La voz A: tres bytes por nota (periodo bajo, periodo alto y duracion). Un 0xFF en la parte alta acaba la pieza para las tres voces
+F 0xAC00 24
+D 0xACA0 0xAD40 mus_b La voz B, igual. No se mira el final: acaba con la voz A
+F 0xACA0 24
+D 0xAD40 0xAE20 mus_c La voz C, igual
+F 0xAD40 24
+D 0xAE20 0xB000 relleno_AE20 Relleno: tramos de 00 y de FF
+D 0xB040 0xB07E tabla_salas Donde esta la descripcion de cada una de las 31 salas
+F 0xB040 w1
+D 0xB348 0xB354 psg_salto Registros 2 a 13 del PSG al empezar un salto o una caida
+F 0xB348 12
+D 0xB450 0xB451 ret_suelto Un ret detras de un jp: no se llega
+D 0xB470 0xB488 dib_ring El letrero RING: tres casillas
+F 0xB470 8
+D 0xB524 0xB526 variables_burbuja Pasadas de espera de la burbuja, y si va subiendo
+D 0xB53C 0xB540 burbuja_sala_4 Atributos con que sale la burbuja de la sala 4: y, x, dibujo, color
+D 0xB540 0xB550 burbuja_sala_10 Los de la sala 0x10, y doce ceros
+F 0xB540 4
+D 0xBFC4 0xBFCE psg_aterriza Registros 2 a 7 y 9 a 12 al llegar al suelo. escribe_psg pide uno mas, el 13, y lee el primer byte de espera_a (0xF5)
+D 0xBFDB 0xC02B salto_caballero Las 40 parejas del salto del caballero: avance y subida (con signo)
+F 0xBFDB 2
+D 0xC02B 0xC07F salto_rana Las de la rana: 42 parejas
+F 0xC02B 2
+D 0xC52A 0xC52B ret_suelto_2 Un ret detras de un jp: no se llega
+D 0xC85D 0xC861 resto_C85D Cuatro bytes de sobra al final del fichero: 00 F3 CD 25
+C 0xA000 barrido rapido al sacar y al guardar la espada
+C 0xA003 cuenta, abre la boca y echa fuego
+C 0xA006 si toca la cabeza se muere; si no, corre un punto
+C 0xA009 copia a RAM el dibujo que se va a mover y lo pinta de amarillo
+C 0xA00C "VIDAS:" y las que quedan, y espera una tecla
+C 0xA00F menu de mando y creditos; sin tecla en unos 15 segundos, demostracion
+C 0xA012 lo sube a la escalera, lo mueve por ella o lo baja
+C 0xA015 el texto de cada objeto, o el del final
+C 0xA018 el paso del caballero o el salto corto de la rana
+C 0xA01B suena el golpe y el borde pasa por los quince colores
+C 0xA01E barrido hacia el grave en dos canales
+C 0xA022 dragon_fase: 0 espera; 1 a 5, llamaradas
+C 0xA025 contador de pasadas del dragon
+C 0xA029 0 = aun esperando
+C 0xA02D una pasada mas de espera
+C 0xA02F 158 pasadas sin hacer nada
+C 0xA031 todavia no toca
+C 0xA032 el contador vuelve a cero para la llamarada
+C 0xA036 fase 1: empieza a echar fuego
+C 0xA037 dibujo de la cabeza con la boca abierta, 32x6 letras de 8 bytes por fila
+C 0xA03A fila 0x10, x 0xA0
+C 0xA03D solo la forma; el color ya estaba
+C 0xA040 dragon_cuenta: pasadas del dragon
+C 0xA045 avanza una de cada dos pasadas
+C 0xA04A dibujo de la llama: 4 casillas de ancho por 2 de alto
+C 0xA04D siempre en la fila 0x12
+C 0xA050 segun la fase, la llama sale en x = 0x80, 0x60, 0x40, 0x20 y 0
+C 0xA05C fase 5: la llama llega al borde izquierdo
+C 0xA05F y el dragon vuelve a la espera
+C 0xA065 la llama, en x = 0x80
+C 0xA06C la llama, en x = 0x60
+C 0xA073 la llama, en x = 0x40
+C 0xA07A la llama, en x = 0x20
+C 0xA07D la forma de la llama
+C 0xA082 de tabla de formas a tabla de colores
+C 0xA086 4 casillas
+C 0xA089 dos filas
+C 0xA08E rojo sobre transparente
+C 0xA095 la fila de abajo
+C 0xA09B pers_x: x del personaje
+C 0xA09E HL = x del personaje
+C 0xA0A1 DE = x de la llama (se tira la fila)
+C 0xA0A2 compara las dos
+C 0xA0A3 a la izquierda de la llama no pasa nada
+C 0xA0A5 colisiones: 1 = lo matan los enemigos y las trampas
+C 0xA0A8 con las colisiones quitadas, tampoco
+C 0xA0AC a la derecha de la llama se muere, a cualquier altura
+C 0xA0AE muerto: 1 = lo ha matado algo
+C 0xA0B3 dragon_fase: 0 espera; 1 a 5, llamaradas
+C 0xA0B6 quedan llamaradas
+C 0xA0B8 sigue en la proxima pasada
+C 0xA0BA dragon_fase: 0 espera; 1 a 5, llamaradas
+C 0xA0BD dragon_cuenta: pasadas del dragon
+C 0xA0C1 num_sala: sala actual
+C 0xA0C4 en las salas 0x1C y 0x1D suena la musica
+C 0xA0C6 y no se tocan sus canales
+C 0xA0CA registros del paso del caballero
+C 0xA0CD es_rana: 1 = es rana
+C 0xA0D1 si no: es rana
+C 0xA0D3 registros del paso de la rana
+C 0xA0D6 primer registro
+C 0xA0D8 valor del registro A
+C 0xA0DD siguiente registro
+C 0xA0DE el volumen del canal A se salta
+C 0xA0E3 hasta el 13, la forma de la envolvente
+C 0xA0FE el sonido va antes que los colores
+C 0xA101 del blanco al negro
+C 0xA104 BDRCLR, el color del borde
+C 0xA107 un color por cuadro
+C 0xA10B espera al siguiente cuadro
+C 0xA110 BC = ancho en bytes (8 por casilla)
+C 0xA114 numero de filas de casillas
+C 0xA116 guarda la cuenta de filas
+C 0xA120 la fila siguiente esta 256 bytes mas alla
+C 0xA121 y sus datos, a continuacion
+C 0xA127 la copia de trabajo
+C 0xA12A 1500 bytes a cero
+C 0xA136 empieza yendo a la derecha
+C 0xA139 desde la posicion 0
+C 0xA13C el dibujo que ha pintado la sala: fila 0x0F, x 0x58
+C 0xA142 19 casillas de ancho
+C 0xA145 8 filas
+C 0xA151 la copia va seguida, sin huecos
+C 0xA154 la fila siguiente de la pantalla
+C 0xA159 los colores de esa misma zona
+C 0xA164 amarillo sobre transparente: el color que mata
+C 0xA17B A filas de BC bytes desde HL a la VRAM DE
+C 0xA17E pers_x: x del personaje
+C 0xA181 el centro del personaje
+C 0xA184 pers_y: y del personaje
+C 0xA18B MAPXYC deja en HL la direccion de la VRAM de ese punto
+C 0xA18E los ocho puntos de esa casilla
+C 0xA191 vacia: no toca nada
+C 0xA196 su color esta 0x2000 mas arriba
+C 0xA19C solo cuenta lo amarillo
+C 0xA1A0 el muro aplasta al personaje
+C 0xA1A2 muerto: 1 = lo ha matado algo
+C 0xA1A6 muro_vuelve: 1 = el muro va a la izquierda
+C 0xA1AA si el muro va a la izquierda
+C 0xA1AC de una casilla a la de su derecha
+C 0xA1B2 ocho filas
+C 0xA1B5 acarreo a cero para el primer bit
+C 0xA1B9 ocho lineas por fila
+C 0xA1BD no entra nada por la izquierda
+C 0xA1BE 19 casillas
+C 0xA1C0 corre un punto y pasa el sobrante a la siguiente
+C 0xA1C2 el acarreo se guarda para que el add no lo pise
+C 0xA1D1 la fila siguiente de la copia
+C 0xA1D6 y a la pantalla
+C 0xA1D9 muro_donde: puntos que ha corrido el muro
+C 0xA1DD muro_donde: puntos que ha corrido el muro
+C 0xA1E0 144 pasos a la derecha
+C 0xA1E5 y toca volver
+C 0xA1EC empieza por la casilla 0 de la fila y sigue, hacia atras, por el final de la fila anterior
+C 0xA1EF nueve filas
+C 0xA1FB 19 casillas
+C 0xA1FD corre un punto a la izquierda
+C 0xA200 y pasa a la casilla anterior
+C 0xA20F la fila siguiente
+C 0xA214 de la copia en RAM a la pantalla
+C 0xA217 muro_donde: puntos que ha corrido el muro
+C 0xA21B muro_donde: puntos que ha corrido el muro
+C 0xA21E hasta la posicion 8
+C 0xA222 y otra vez a la derecha
+C 0xA226 DE = hacia donde mira
+C 0xA229 BC = x
+C 0xA22C HL = y
+C 0xA22F en_escalera: 1 = va por la escalera
+C 0xA232 ya va por la escalera
+C 0xA233 si va por la escalera
+C 0xA235 num_sala: sala actual
+C 0xA238 la escalera de la sala 0x1A esta en otro sitio
+C 0xA23C sala 0x18
+C 0xA23D abajo: y = 0x77
+C 0xA241 arriba: y = 0x17
+C 0xA245 y x = 0x78
+C 0xA249 arriba solo se entra mirando a la derecha
+C 0xA24F abajo: y = 0x87
+C 0xA253 arriba: y = 0x2F
+C 0xA257 con x = 0x78
+C 0xA25D abajo la x es 0xD0
+C 0xA263 abajo la x es 0xD8
+C 0xA267 abajo solo se entra mirando a la izquierda
+C 0xA269 dibujos de la escalera, mirando a la izquierda
+C 0xA26E dibujos de la escalera, mirando a la derecha
+C 0xA273 escalera_cuenta: pasos con la misma postura en la escalera
+C 0xA276 desde ahora manda la escalera
+C 0xA279 ocho sprites de 16x16
+C 0xA27C encima de los del caballero andando
+C 0xA282 el tercer sprite del cuerpo sobra: fuera de la pantalla
+C 0xA286 num_sala: sala actual
+C 0xA292 bajando: hasta y = 0x76
+C 0xA294 por la escalera solo valen derecha e izquierda
+C 0xA298 y x = 0xD7
+C 0xA29A por la escalera solo valen derecha e izquierda
+C 0xA29D otra vez los dibujos andando a la derecha
+C 0xA2A7 bajando: hasta y = 0x86
+C 0xA2A9 por la escalera solo valen derecha e izquierda
+C 0xA2AD y x = 0xCF
+C 0xA2AF por la escalera solo valen derecha e izquierda
+C 0xA2B5 subiendo: hasta y = 0x18
+C 0xA2B7 por la escalera solo valen derecha e izquierda
+C 0xA2BB y x = 0x79
+C 0xA2BD por la escalera solo valen derecha e izquierda
+C 0xA2C3 subiendo: hasta y = 0x30
+C 0xA2C5 por la escalera solo valen derecha e izquierda
+C 0xA2C9 y x = 0x79
+C 0xA2CB por la escalera solo valen derecha e izquierda
+C 0xA2CE otra vez los dibujos andando a la izquierda
+C 0xA2D4 los 31 sprites del caballero
+C 0xA2D7 ya no va por la escalera
+C 0xA2D8 en_escalera: 1 = va por la escalera
+C 0xA2DE pers_y: y del personaje
+C 0xA2E1 el tercer sprite vuelve a su sitio
+C 0xA2E3 atributos del sprite 10
+C 0xA2EA pers_x: x del personaje
+C 0xA2F0 pers_dibujo: postura del personaje
+C 0xA2F6 mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xA2F9 direccion del mando
+C 0xA2FC derecha: baja
+C 0xA300 izquierda: sube
+C 0xA302 cualquier otra cosa: quieto
+C 0xA303 mira_izq: 1 = mira a la izquierda
+C 0xA306 venia mirando a la derecha: se da la vuelta
+C 0xA30B cambia de dibujo cada dos pasos
+C 0xA30E pers_x: x del personaje
+C 0xA311 un punto a la izquierda
+C 0xA312 pers_x: x del personaje
+C 0xA315 la x a los dos sprites
+C 0xA318 pers_y: y del personaje
+C 0xA31B y uno hacia arriba
+C 0xA31C pers_y: y del personaje
+C 0xA31F la y, el segundo 16 puntos mas abajo
+C 0xA322 mira_izq: 1 = mira a la izquierda
+C 0xA325 venia mirando a la izquierda: se da la vuelta
+C 0xA326 si mira a la izquierda
+C 0xA329 cambia de dibujo cada dos pasos
+C 0xA32C pers_x: x del personaje
+C 0xA32F un punto a la derecha
+C 0xA330 pers_x: x del personaje
+C 0xA333 la x a los dos sprites
+C 0xA336 pers_y: y del personaje
+C 0xA339 y uno hacia abajo
+C 0xA33A pers_y: y del personaje
+C 0xA33D la y, el segundo 16 puntos mas abajo
+C 0xA342 mira_izq: 1 = mira a la izquierda
+C 0xA349 mira_izq: 1 = mira a la izquierda
+C 0xA34F sprite 8
+C 0xA355 sprite 9
+C 0xA35B atributos del sprite 8 (y)
+C 0xA361 atributos del sprite 9 (y)
+C 0xA369 escalera_cuenta: pasos con la misma postura en la escalera
+C 0xA373 pers_dibujo: postura del personaje
+C 0xA377 dos posturas: 0 y 8
+C 0xA381 suena como un paso
+C 0xA387 numero de dibujo del sprite 8
+C 0xA391 el cuerpo es el dibujo siguiente
+C 0xA3D8 registros de partida
+C 0xA3DB HL = once valores: registros 2-7 y 9-13 del PSG (el 8 no se toca)
+C 0xA3DE lo que se suma a los periodos
+C 0xA3E3 espera entre pasos
+C 0xA3E9 periodo del canal B
+C 0xA3EB registro 2
+C 0xA3F3 periodo del canal C
+C 0xA3F5 registro 4
+C 0xA3FA cada vez mas grave
+C 0xA3FC 80 pasos
+C 0xA401 atributos del sprite 0 (y)
+C 0xA404 y = 0xD0 en el primer sprite apaga todos
+C 0xA409 fila 0x0B, x 0x60
+C 0xA40C texto_donde: por donde va el texto en la VRAM
+C 0xA40F texto_principio: donde empezo el renglon
+C 0xA412 mitad de arriba en amarillo
+C 0xA414 texto_color_1: color de la mitad de arriba
+C 0xA417 mitad de abajo en verde
+C 0xA419 texto_color_2: color de la mitad de abajo
+C 0xA41C el texto VIDAS:
+C 0xA41F texto_letras: las letras del renglon
+C 0xA422 HL = letras acabadas en 0xFF
+C 0xA425 vidas: vidas que quedan
+C 0xA428 de numero de vidas a letra: el 0 es la 0x1C
+C 0xA42A su dibujo
+C 0xA42D detras del texto
+C 0xA430 texto_donde: por donde va el texto en la VRAM
+C 0xA434 mitad de arriba, mitad de abajo y avanza una casilla
+C 0xA43D fila 3, x 0x58
+C 0xA440 texto_donde: por donde va el texto en la VRAM
+C 0xA443 texto_principio: donde empezo el renglon
+C 0xA446 verde
+C 0xA448 texto_color_1: color de la mitad de arriba
+C 0xA44B rojo claro
+C 0xA44D texto_color_2: color de la mitad de abajo
+C 0xA450 1:CURSORES
+C 0xA453 texto_letras: las letras del renglon
+C 0xA456 HL = letras acabadas en 0xFF
+C 0xA459 fila 7, x 0x58
+C 0xA45C texto_donde: por donde va el texto en la VRAM
+C 0xA45F texto_principio: donde empezo el renglon
+C 0xA462 azul
+C 0xA464 texto_color_1: color de la mitad de arriba
+C 0xA467 amarillo
+C 0xA469 texto_color_2: color de la mitad de abajo
+C 0xA46C 2:JOYSTICK
+C 0xA46F texto_letras: las letras del renglon
+C 0xA472 HL = letras acabadas en 0xFF
+C 0xA475 fila 0x0C, x 0x20
+C 0xA478 texto_donde: por donde va el texto en la VRAM
+C 0xA47B texto_principio: donde empezo el renglon
+C 0xA47E verde oscuro
+C 0xA480 texto_color_1: color de la mitad de arriba
+C 0xA483 magenta
+C 0xA485 texto_color_2: color de la mitad de abajo
+C 0xA488 VERSION MSX REALIZADA POR:
+C 0xA48B texto_letras: las letras del renglon
+C 0xA48E HL = letras acabadas en 0xFF
+C 0xA491 fila 0x10, x 0x10
+C 0xA494 texto_donde: por donde va el texto en la VRAM
+C 0xA497 texto_principio: donde empezo el renglon
+C 0xA49A amarillo claro
+C 0xA49C texto_color_1: color de la mitad de arriba
+C 0xA49F verde
+C 0xA4A1 texto_color_2: color de la mitad de abajo
+C 0xA4A4 ELIAS CAMINA Y GERVASIO MARCOS
+C 0xA4A7 texto_letras: las letras del renglon
+C 0xA4AA HL = letras acabadas en 0xFF
+C 0xA4AD fila 0x15, x 0x30
+C 0xA4B0 texto_donde: por donde va el texto en la VRAM
+C 0xA4B3 texto_principio: donde empezo el renglon
+C 0xA4B8 texto_color_1: color de la mitad de arriba
+C 0xA4BD texto_color_2: color de la mitad de abajo
+C 0xA4C0 (C) DINAMIC SOFT 1986
+C 0xA4C3 texto_letras: las letras del renglon
+C 0xA4C6 HL = letras acabadas en 0xFF
+C 0xA4C9 255 vueltas de tres cuadros
+C 0xA4CB fila 0 del teclado
+C 0xA4CF tecla 1
+C 0xA4D3 tecla 2
+C 0xA4DC nadie toca nada: demostracion
+C 0xA4E5 mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xA4E9 num_sala: sala actual
+C 0xA4EC la sala del final
+C 0xA4F0 fila 0x0F, x 0x18
+C 0xA4F3 texto_donde: por donde va el texto en la VRAM
+C 0xA4F6 texto_principio: donde empezo el renglon
+C 0xA4FB texto_color_1: color de la mitad de arriba
+C 0xA500 texto_color_2: color de la mitad de abajo
+C 0xA503 NO TEMAS JOHNY SOLO HA SIDO
+C 0xA506 texto_letras: las letras del renglon
+C 0xA509 HL = letras acabadas en 0xFF
+C 0xA50C fila 0x12, x 0x28
+C 0xA50F texto_donde: por donde va el texto en la VRAM
+C 0xA512 texto_principio: donde empezo el renglon
+C 0xA515 cian
+C 0xA517 texto_color_1: color de la mitad de arriba
+C 0xA51A rojo
+C 0xA51C texto_color_2: color de la mitad de abajo
+C 0xA51F UNA HORRIBLE PESADILLA
+C 0xA522 texto_letras: las letras del renglon
+C 0xA525 HL = letras acabadas en 0xFF
+C 0xA528 vacia el teclado y espera una pulsacion
+C 0xA52B mundo 1
+C 0xA52F mundo 2
+C 0xA533 mundo 3
+C 0xA537 mundo 4
+C 0xA53C fila 0x0B, x 0x28
+C 0xA53F texto_donde: por donde va el texto en la VRAM
+C 0xA542 texto_principio: donde empezo el renglon
+C 0xA547 texto_color_1: color de la mitad de arriba
+C 0xA54C texto_color_2: color de la mitad de abajo
+C 0xA54F EL FUEGO QUE NO QUEMA
+C 0xA552 texto_letras: las letras del renglon
+C 0xA555 HL = letras acabadas en 0xFF
+C 0xA559 fila 0x0B, x 0x18
+C 0xA55C texto_donde: por donde va el texto en la VRAM
+C 0xA55F texto_principio: donde empezo el renglon
+C 0xA564 texto_color_1: color de la mitad de arriba
+C 0xA569 texto_color_2: color de la mitad de abajo
+C 0xA56C EL ESPEJO DE LA SABIDURIA
+C 0xA56F texto_letras: las letras del renglon
+C 0xA572 HL = letras acabadas en 0xFF
+C 0xA576 fila 0x0B, x 0x30
+C 0xA579 texto_donde: por donde va el texto en la VRAM
+C 0xA57C texto_principio: donde empezo el renglon
+C 0xA581 texto_color_1: color de la mitad de arriba
+C 0xA586 texto_color_2: color de la mitad de abajo
+C 0xA589 EL ELIXIR DE LA VIDA
+C 0xA58C texto_letras: las letras del renglon
+C 0xA58F HL = letras acabadas en 0xFF
+C 0xA593 fila 0x0B, x 0x30
+C 0xA596 texto_donde: por donde va el texto en la VRAM
+C 0xA599 texto_principio: donde empezo el renglon
+C 0xA59E texto_color_1: color de la mitad de arriba
+C 0xA5A3 texto_color_2: color de la mitad de abajo
+C 0xA5A6 LA VOZ DE OTRO MUNDO
+C 0xA5A9 texto_letras: las letras del renglon
+C 0xA5AC HL = letras acabadas en 0xFF
+C 0xA5B1 fin del texto: queda darle color
+C 0xA5B6 A = letra (1 = A); deja en HL sus 16 bytes
+C 0xA5B9 mitad de arriba, mitad de abajo y avanza una casilla
+C 0xA5C0 principio del juego de letras
+C 0xA5C3 la 1 es la primera
+C 0xA5C6 16 bytes por letra: 8x16 puntos
+C 0xA5D0 texto_donde: por donde va el texto en la VRAM
+C 0xA5DB la mitad de abajo va en la fila siguiente
+C 0xA5E2 texto_donde: por donde va el texto en la VRAM
+C 0xA5E8 la letra siguiente, 8 puntos a la derecha
+C 0xA5E9 texto_donde: por donde va el texto en la VRAM
+C 0xA5ED texto_letras: las letras del renglon
+C 0xA5F9 sin el 0xFF
+C 0xA5FB por 8 bytes de color cada letra
+C 0xA604 texto_principio: donde empezo el renglon
+C 0xA60B texto_color_1: color de la mitad de arriba
+C 0xA615 la fila de abajo
+C 0xA616 texto_color_2: color de la mitad de abajo
+C 0xA61C registros de partida
+C 0xA61F HL = once valores: registros 2-7 y 9-13 del PSG (el 8 no se toca)
+C 0xA627 espera entre pasos
+C 0xA629 solo gasta tiempo
+C 0xA62E periodo del canal B
+C 0xA638 periodo del canal C
+C 0xA641 100 pasos
+C 0xAA0E voz A
+C 0xAA11 mus_voz_a: por donde va la voz A
+C 0xAA14 voz B
+C 0xAA17 mus_voz_b: por donde va la voz B
+C 0xAA1A voz C
+C 0xAA1D mus_voz_c: por donde va la voz C
+C 0xAA20 que las tres lean nota en la primera pasada
+C 0xAA22 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAA25 mus_dura_b: lo que le queda a la nota de la voz B
+C 0xAA28 mus_dura_c: lo que le queda a la nota de la voz C
+C 0xAA2B calla el PSG
+C 0xAA2E la rutina que toca
+C 0xAA39 un jp en H.TIMI: 50 o 60 veces por segundo
+C 0xAA3F fila 4 del teclado
+C 0xAA44 la M
+C 0xAA47 mus_baja: 1 = la tecla M va bajando el volumen
+C 0xAA4A 1 = bajando
+C 0xAA4B si la tecla M va bajando el volumen
+C 0xAA4D mus_vol_a: volumen de la voz A
+C 0xAA51 mas de 15 no
+C 0xAA55 mus_vol_a: volumen de la voz A
+C 0xAA58 mus_vol_b: volumen de la voz B
+C 0xAA5B mus_vol_c: volumen de la voz C
+C 0xAA61 mus_baja: 1 = la tecla M va bajando el volumen
+C 0xAA65 mus_vol_a: volumen de la voz A
+C 0xAA69 el cero no se guarda: el minimo es 1
+C 0xAA6B desde ahora sube
+C 0xAA6C mus_baja: 1 = la tecla M va bajando el volumen
+C 0xAA70 mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAA74 mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAA78 divisor: dos cuadros por paso de musica
+C 0xAA7A mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAA7D la M sube y baja el volumen entre 1 y 15
+C 0xAA80 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAA84 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAA87 sigue la nota de la voz A
+C 0xAA8A registro 7, el mezclador
+C 0xAA8F calla el canal A mientras cambia el tono
+C 0xAA97 mus_voz_a: por donde va la voz A
+C 0xAA9A periodo, parte baja
+C 0xAAA1 0xFF en la parte alta: fin de la pieza
+C 0xAAA3 y vuelta a empezar las tres voces
+C 0xAAA7 periodo, parte alta
+C 0xAAAE duracion de la nota
+C 0xAAB1 mus_vol_a: volumen de la voz A
+C 0xAAB5 volumen del canal A
+C 0xAABF y vuelve a abrirlo
+C 0xAAC8 mus_voz_a: por donde va la voz A
+C 0xAACB mus_dura_b: lo que le queda a la nota de la voz B
+C 0xAACF mus_dura_b: lo que le queda a la nota de la voz B
+C 0xAAD2 sigue la nota de la voz B
+C 0xAADA calla el canal B
+C 0xAAE2 mus_voz_b: por donde va la voz B
+C 0xAAE6 periodo, parte baja
+C 0xAAED periodo, parte alta
+C 0xAAF2 mus_vol_b: volumen de la voz B
+C 0xAAF6 volumen del canal B
+C 0xAB0A duracion
+C 0xAB0E mus_voz_b: por donde va la voz B
+C 0xAB11 mus_dura_c: lo que le queda a la nota de la voz C
+C 0xAB15 mus_dura_c: lo que le queda a la nota de la voz C
+C 0xAB18 sigue la nota de la voz C
+C 0xAB20 calla el canal C
+C 0xAB28 mus_voz_c: por donde va la voz C
+C 0xAB2C periodo, parte baja
+C 0xAB33 periodo, parte alta
+C 0xAB3A duracion
+C 0xAB3D mus_vol_c: volumen de la voz C
+C 0xAB41 volumen del canal C
+C 0xAB54 mus_voz_c: por donde va la voz C
+C 0xAB58 la voz A de la misma pieza
+C 0xAB5B mus_voz_a: por donde va la voz A
+C 0xAB60 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAB74 mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAB78 mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAB7C el mismo divisor
+C 0xAB7E mus_divisor: cuadros que faltan para la pasada de musica
+C 0xAB81 la M sube y baja el volumen entre 1 y 15
+C 0xAB84 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAB88 mus_dura_a: lo que le queda a la nota de la voz A
+C 0xAB92 calla el canal A
+C 0xAB9A mus_voz_a: por donde va la voz A
+C 0xAB9D periodo
+C 0xABA4 fin
+C 0xABA6 repite
+C 0xABB1 duracion
+C 0xABB4 mus_vol_a: volumen de la voz A
+C 0xABC2 abre el canal A
+C 0xABCB mus_voz_a: por donde va la voz A
+C 0xB000 carga y dibuja la sala actual
+C 0xB003 esta la punta de la espada encima del enemigo
+C 0xB006 de la lista de la sala a la tabla de sprites
+C 0xB009 A = y; C = sprites: dos a la misma altura y dos 16 mas abajo
+C 0xB00C A = x; C = sprites: en damero, 16 puntos entre columnas
+C 0xB00F carga el tono del salto
+C 0xB012 sube o baja 3 el periodo en cada paso del salto
+C 0xB015 toca el objeto de este mundo?
+C 0xB018 al empezar partida, los cuatro en su sitio
+C 0xB01B salas 4 y 0x10: una burbuja sale del agua cada 40 pasadas
+C 0xB01E sala 0x1E: suena el telefono junto a la cama
+C 0xB021 quita el 0xD0 que los apagaba
+C 0xB024 como pinta_filas: A filas de BC bytes
+C 0xB027 A = numero de sala
+C 0xB02A num_sala: sala actual
+C 0xB02D tabla de descripciones de sala
+C 0xB031 donde se copia
+C 0xB034 la sala 1 es la primera
+C 0xB07E 355 bytes: mas que la descripcion mas larga
+C 0xB089 tabla de colores
+C 0xB08F negro sobre transparente: no se ve como se dibuja
+C 0xB094 tabla de formas
+C 0xB09E primer bloque de la lista
+C 0xB0A2 cuantos bloques llevan forma
+C 0xB0A6 direccion del dibujo, primero el byte alto
+C 0xB0AC donde va en la VRAM
+C 0xB0B4 ancho en bytes
+C 0xB0B6 bloque_ancho: ancho del bloque, en bytes
+C 0xB0BC alto en filas de casillas
+C 0xB0BF cuantas veces se repite
+C 0xB0C2 un bloque A veces, sumando el paso cada vez
+C 0xB0CD detras de la lista van los sprites
+C 0xB0D3 cuantos bloques llevan color
+C 0xB0E2 bloque_filas: filas del bloque
+C 0xB0EB de formas a colores: 0x2000 mas arriba
+C 0xB0EE paso entre repeticiones
+C 0xB0F7 el color de un bloque, A veces
+C 0xB104 en las pantallas de texto no hay sprites
+C 0xB108 si la pantalla que se pinta es de texto
+C 0xB109 los 16 bytes de atributos de la sala
+C 0xB10F sprite 8 en adelante
+C 0xB112 cuatro grupos de cuatro
+C 0xB120 16 bytes: van a los sprites 8, 12, 16 y 20
+C 0xB12C tabla de dibujos de sprite
+C 0xB12F cuantos trozos de dibujos trae la sala
+C 0xB140 largo del trozo
+C 0xB14C el siguiente, a continuacion
+C 0xB156 los enemigos de la sala
+C 0xB15C a su sitio de trabajo
+C 0xB168 salas 4 y 0x10: cuatro sprites transparentes a la altura del agua, que esconden la burbuja hasta que sale
+C 0xB16A atributos del sprite 1 (y)
+C 0xB16D num_sala: sala actual
+C 0xB178 en las demas, fuera de la pantalla
+C 0xB184 de la lista de la sala a la tabla de sprites
+C 0xB189 atributos del sprite 1 (color)
+C 0xB19C bloque_filas: filas del bloque
+C 0xB19F como pinta_filas: A filas de BC bytes
+C 0xB1A3 paso en la VRAM
+C 0xB1BA fila siguiente
+C 0xB1C6 bloque_filas: filas del bloque
+C 0xB1CA todas las casillas del bloque con el mismo color
+C 0xB1D8 el color
+C 0xB1E1 fila siguiente
+C 0xB1E7 num_sala: sala actual
+C 0xB1EA en la sala 0x0D no se mira
+C 0xB1EC y espada_acierta se queda como estaba de la sala anterior
+C 0xB1ED ni en la 0x14
+C 0xB1F1 espada_acierta: 1 = la espada toca al enemigo
+C 0xB1F7 B = y del enemigo
+C 0xB1FC C = x del enemigo
+C 0xB1FD sprite 11, la espada
+C 0xB203 desde 10 puntos por encima
+C 0xB207 hasta 16 por debajo: lo que anda por el mismo suelo queda 32 mas abajo y no lo alcanza
+C 0xB20B atributos del sprite 11 (x)
+C 0xB211 D = x de la espada
+C 0xB212 mira_izq: 1 = mira a la izquierda
+C 0xB216 si mira a la izquierda
+C 0xB219 mirando a la derecha: de 14 por delante
+C 0xB21D a 6 por detras
+C 0xB226 mirando a la izquierda: hasta 20 por delante
+C 0xB22C espada_acierta: 1 = la espada toca al enemigo
+C 0xB230 primer enemigo
+C 0xB234 cuantos hay
+C 0xB237 sprite 12
+C 0xB242 de cuantos sprites es: 1, 2 o 4
+C 0xB246 la y a todos
+C 0xB251 la x
+C 0xB25C el color, el mismo en todos
+C 0xB260 13 bytes por enemigo
+C 0xB27A de un sprite
+C 0xB280 de dos
+C 0xB2A4 num_sala: sala actual
+C 0xB2A7 con musica no hay efectos
+C 0xB2AD doce valores: registros 2 a 13
+C 0xB2BD num_sala: sala actual
+C 0xB2CB calla el canal B
+C 0xB2D3 lee el periodo del canal B
+C 0xB2D8 FALLO: el BIOS devuelve el dato en A y habia que guardarlo en L (ld l,a). L es aun la parte baja de salto_tabla
+C 0xB2E3 tono_grave: 1 = bajando: el tono se hace grave
+C 0xB2E6 cayendo
+C 0xB2E7 si bajando: el tono se hace grave
+C 0xB2E9 subiendo: mas agudo
+C 0xB30C ahora el canal C
+C 0xB324 tono_grave: 1 = bajando: el tono se hace grave
+C 0xB328 si bajando: el tono se hace grave
+C 0xB354 num_sala: sala actual
+C 0xB357 mundo 1: el fuego
+C 0xB35B mundo 2: el espejo
+C 0xB35F mundo 3: el elixir
+C 0xB363 mundo 4: la voz
+C 0xB368 el color con que esta pintado
+C 0xB36B su ficha: 0 = no lo tiene
+C 0xB36E el byte de color del objeto en la descripcion de la sala 1
+C 0xB377 ficha_espejo: objeto del mundo 2: 0 sin coger, 1 cogido, 2 usado
+C 0xB37A color del espejo en la sala 8
+C 0xB383 ficha_elixir: objeto del mundo 3: 0 sin coger, 1 cogido, 2 usado
+C 0xB386 color del elixir en la sala 0x0E
+C 0xB38F ficha_voz: objeto del mundo 4: 0 sin coger, 1 cogido, 2 usado
+C 0xB392 color del objeto de la sala 0x15
+C 0xB398 color_pisado: color de la ultima casilla que se ha mirado
+C 0xB39B lo ultimo que piso
+C 0xB39E color_lado: color de la ultima casilla que se ha mirado de lado
+C 0xB3A1 o lo ultimo que toco de lado
+C 0xB3A4 ya lo tenia
+C 0xB3A7 lo tiene
+C 0xB3A9 se borra de la sala: color 0
+C 0xB3AD pantalla de texto
+C 0xB3B0 destello
+C 0xB3B3 la sala 31 es el marco de los mensajes
+C 0xB3B5 A = numero de sala
+C 0xB3B8 sin sprites, el texto, y espera una tecla
+C 0xB3BB y vuelve a pintar la sala, ya sin el objeto
+C 0xB3BF sin_sprites: 1 = la pantalla que se pinta es de texto
+C 0xB3C2 atributos del sprite 0 (y)
+C 0xB3CA atributos del sprite 0 (y)
+C 0xB3D2 mensaje_de_sala
+C 0xB3DD ficha_fuego: objeto del mundo 1: 0 sin coger, 1 cogido, 2 usado
+C 0xB3E5 y con su color
+C 0xB3FA color de las tres filas del RING
+C 0xB40B cada fila, de otro color
+C 0xB412 cuatro timbrazos
+C 0xB415 tres letreros en escalera
+C 0xB417 de abajo arriba
+C 0xB41B RING, en 3 casillas
+C 0xB421 borra el de debajo
+C 0xB428 suena
+C 0xB42C una fila mas arriba
+C 0xB433 borra el ultimo
+C 0xB436 pausa entre timbrazos
+C 0xB438 B cuadros
+C 0xB43E y empieza la musica
+C 0xB441 Johny abre los ojos
+C 0xB44D como pinta_filas: A filas de BC bytes
+C 0xB456 la fila de abajo
+C 0xB462 el pitido del BIOS
+C 0xB488 num_sala: sala actual
+C 0xB492 1 = subiendo
+C 0xB49A espera
+C 0xB49C 40 pasadas
+C 0xB4A2 y se suelta
+C 0xB4A4 sus cuatro bytes de atributos
+C 0xB4A7 burbuja_cuenta: pasadas de la burbuja
+C 0xB4B2 dibujo del sprite 20
+C 0xB4B9 num_sala: sala actual
+C 0xB4C1 sala 0x10: entre 0xCC y 0xD8
+C 0xB4CA sala 4: entre 0x8C y 0x98
+C 0xB4D7 atributos del sprite 20 (y)
+C 0xB4DD un punto hacia arriba
+C 0xB4DE arriba del todo
+C 0xB4E2 a esperar otra vez
+C 0xB4E3 burbuja_sube: 1 = la burbuja va subiendo
+C 0xB4E6 fuera de la pantalla
+C 0xB4EB B = su y
+C 0xB4F0 C = su x
+C 0xB4F1 pers_x: x del personaje
+C 0xB50C pers_y: y del personaje
+C 0xB51E lo ha tocado
+C 0xB520 muerto: 1 = lo ha matado algo
+C 0xB526 los de la sala 4
+C 0xB529 num_sala: sala actual
+C 0xB530 los de la sala 0x10
+C 0xB533 sprite 20
+C 0xB552 se empieza en la sala 1
+C 0xB555 colisiones puestas
+C 0xB558 sala recien estrenada
+C 0xB55B diez vidas
+C 0xB55D vidas: vidas que quedan
+C 0xB560 titulo
+C 0xB564 se empieza de caballero
+C 0xB567 sin_sprites: 1 = la pantalla que se pinta es de texto
+C 0xB56A musica_puesta: 1 = la musica ya esta sonando
+C 0xB56D los cuatro objetos, a su sitio
+C 0xB570 mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xB573 nadie eligio mando
+C 0xB575 40 pasadas de cada sala
+C 0xB578 un ret en H.TIMI: quita la musica
+C 0xB57D y calla el PSG
+C 0xB580 resto de una prueba: lee la fila 7
+C 0xB585 el tabulador, y no hace nada con el
+C 0xB587 donde iba el salto quedan tres nop
+C 0xB58D atributos del sprite 0 (y)
+C 0xB590 sprites apagados mientras se dibuja
+C 0xB595 altura de la cabeza en las salas normales
+C 0xB597 alto_cabeza: distancia de la y a la cabeza: 0x0A, o 3
+C 0xB59A altura de los pies en las salas normales
+C 0xB59C alto_pies: distancia de la y del caballero a sus pies: 0x31, o 0x30
+C 0xB59F carga_sala
+C 0xB5A2 salidas y animacion de la sala
+C 0xB5A5 num_sala: sala actual
+C 0xB5A9 ajusta cabeza y pies en algunas salas
+C 0xB5B0 el muro de la sala 0x14
+C 0xB5B7 el final
+C 0xB5BB de la sala 0x1C en adelante hay musica
+C 0xB5C0 solo la arranca si no sonaba ya
+C 0xB5C5 un ret en H.TIMI
+C 0xB5CE musica_puesta: 1 = la musica ya esta sonando
+C 0xB5D1 sin enemigos en marcha, sin escalera, sin espada
+C 0xB5D2 paso_1: el primer enemigo de paso va cruzando
+C 0xB5D5 paso_2: el segundo enemigo de paso va cruzando
+C 0xB5D8 en_escalera: 1 = va por la escalera
+C 0xB5DB espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xB5DE boton: 0xFF = boton apretado
+C 0xB5E1 dragon_fase: 0 espera; 1 a 5, llamaradas
+C 0xB5E4 dragon_cuenta: pasadas del dragon
+C 0xB5E7 vaiven: 1 = los cuadros del enemigo van hacia atras
+C 0xB5EA sala_nueva: 1 = entra en la sala por primera vez
+C 0xB5ED se vuelve tras morir
+C 0xB5EF se reanuda como se entro
+C 0xB5F2 el caballero, donde diga la sala
+C 0xB5F5 fila 6 del teclado
+C 0xB5FA F1
+C 0xB5FC al cargador: pantalla de carga y menu
+C 0xB5FD cambia: 1 = ha salido de la sala
+C 0xB600 ha cambiado de sala
+C 0xB601 bucle de salas: se vuelve aqui al cambiar de sala y al morir
+C 0xB604 vidas: vidas que quedan
+C 0xB607 sin vidas no hay letrero: vuelve al cargador
+C 0xB60A bucle de salas: se vuelve aqui al cambiar de sala y al morir
+C 0xB60D 26 variables a cero
+C 0xB60F B variables desde mira_izq
+C 0xB612 la y que traen los atributos de la sala
+C 0xB618 pers_y: y del personaje
+C 0xB61B cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xB61E su x
+C 0xB622 pers_x: x del personaje
+C 0xB625 los tres sprites en la misma x
+C 0xB628 su dibujo
+C 0xB62C pers_dibujo: postura del personaje
+C 0xB62F cabeza, torso y piernas: tres dibujos seguidos
+C 0xB632 ya esta estrenada
+C 0xB633 sala_nueva: 1 = entra en la sala por primera vez
+C 0xB636 guarda el estado para cuando muera
+C 0xB639 hay suelo debajo?
+C 0xB63C es_rana: 1 = es rana
+C 0xB640 si no: es rana
+C 0xB642 carga sus dibujos y sus cuatro sprites
+C 0xB647 atributos del sprite 8 (y)
+C 0xB64A pers_y: y del personaje
+C 0xB64D cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xB651 pers_x: x del personaje
+C 0xB654 los tres sprites en la misma x
+C 0xB658 pers_dibujo: postura del personaje
+C 0xB65B cabeza, torso y piernas: tres dibujos seguidos
+C 0xB65E dibujos mirando a la izquierda
+C 0xB661 mira_izq: 1 = mira a la izquierda
+C 0xB665 si mira a la izquierda
+C 0xB667 dibujos mirando a la derecha
+C 0xB66A HL = los 31 sprites del caballero mirando a un lado
+C 0xB66D ensena_sprites
+C 0xB670 resto de otra prueba: lee la fila 8
+C 0xB675 SUPR, y tampoco hace nada
+C 0xB679 cambia: 1 = ha salido de la sala
+C 0xB67C suelo_corre: 1 = corre el suelo, no el personaje
+C 0xB67F muerto: 1 = lo ha matado algo
+C 0xB682 suelo_hierba: pagina de la VRAM de la fila de hierba; 0 = el suelo no corre
+C 0xB685 esta sala no tiene suelo que corra
+C 0xB689 pers_x: x del personaje
+C 0xB68C la x del centro de la pantalla
+C 0xB691 mira_izq: 1 = mira a la izquierda
+C 0xB695 si mira a la izquierda
+C 0xB698 si llega a 0x77 andando a la derecha, se redondea
+C 0xB6A0 lo mismo desde el otro lado
+C 0xB6A5 pers_x: x del personaje
+C 0xB6AA suelo_corre: 1 = corre el suelo, no el personaje
+C 0xB6AD que pide el mando
+C 0xB6B0 enemigos de ida y vuelta
+C 0xB6B3 enemigos de las salas de suelo movil
+C 0xB6B6 dos veces: van al doble de paso
+C 0xB6B9 plantas y luces animadas
+C 0xB6BC la burbuja
+C 0xB6BF el agua
+C 0xB6C2 num_sala: sala actual
+C 0xB6C7 dragon (sala 0x12)
+C 0xB6CA num_sala: sala actual
+C 0xB6CF mueve_muro (sala 0x14)
+C 0xB6D7 1 = con colisiones
+C 0xB6D9 la primera tecla (su fila ya no se sabe: la carga la pisa el jr)
+C 0xB6DD fila 4
+C 0xB6E2 0 = sin colisiones
+C 0xB6E4 la N
+C 0xB6E6 sin tecla, nada cambia
+C 0xB6E9 colisiones: 1 = lo matan los enemigos y las trampas
+C 0xB6EC muerto: 1 = lo ha matado algo
+C 0xB6EF lo ha tocado algo
+C 0xB6F0 si no: lo ha matado algo
+C 0xB6F2 vidas: vidas que quedan
+C 0xB6F5 una vida menos
+C 0xB6F6 vidas: vidas que quedan
+C 0xB6F9 suena
+C 0xB6FC num_sala: sala actual
+C 0xB701 en las salas con musica, ademas, la calla
+C 0xB706 sin_sprites: 1 = la pantalla que se pinta es de texto
+C 0xB709 el marco de los mensajes
+C 0xB70B carga la sala que venga en A
+C 0xB70F sin_sprites: 1 = la pantalla que se pinta es de texto
+C 0xB712 VIDAS: y las que quedan
+C 0xB715 espera para que el ritmo no cambie
+C 0xB718 toca el altar?
+C 0xB71B toca el objeto?
+C 0xB723 F1 abandona la partida
+C 0xB726 cambia_mundo: 1 = un altar lo ha llevado a otro mundo
+C 0xB729 acaba de pasar de mundo
+C 0xB72A si un altar lo ha llevado a otro mundo
+C 0xB72B se ha salido por un borde?
+C 0xB72E cambia: 1 = ha salido de la sala
+C 0xB732 si ha salido de la sala
+C 0xB733 en_escalera: 1 = va por la escalera
+C 0xB736 va por la escalera
+C 0xB737 si va por la escalera
+C 0xB739 num_sala: sala actual
+C 0xB73E escalera (salas 0x18 y 0x1A)
+C 0xB743 escalera (salas 0x18 y 0x1A)
+C 0xB746 en_escalera: 1 = va por la escalera
+C 0xB749 ha subido a la escalera en esta pasada
+C 0xB74A mando, enemigos, peligros, objetos, salidas y movimiento
+C 0xB74D en_el_aire = 1 si no hay nada bajo los pies
+C 0xB750 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xB753 no hay suelo
+C 0xB754 cae
+C 0xB757 es_rana: 1 = es rana
+C 0xB75A de rana, la espada no existe
+C 0xB75B si es rana
+C 0xB75E espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xB761 sacando la espada
+C 0xB764 con la espada fuera
+C 0xB767 guardandola
+C 0xB76A boton: 0xFF = boton apretado
+C 0xB76D boton pulsado
+C 0xB76F apunta hacia donde miraba y cambia de postura
+C 0xB774 0x30, 0x3C y 0x48
+C 0xB779 con el boton apretado la espada sigue fuera
+C 0xB77C anda_der: 1 = anda a la derecha
+C 0xB780 a la derecha
+C 0xB783 anda_izq: 1 = anda a la izquierda
+C 0xB787 a la izquierda
+C 0xB78A saltando: 1 = salta
+C 0xB78E salto
+C 0xB791 mando, enemigos, peligros, objetos, salidas y movimiento
+C 0xB794 escalera (salas 0x18 y 0x1A)
+C 0xB797 mando, enemigos, peligros, objetos, salidas y movimiento
+C 0xB79A anda_der: 1 = anda a la derecha
+C 0xB79E a la derecha
+C 0xB7A1 anda_izq: 1 = anda a la izquierda
+C 0xB7A5 a la izquierda
+C 0xB7A8 saltando: 1 = salta
+C 0xB7AC salto
+C 0xB7AF mando, enemigos, peligros, objetos, salidas y movimiento
+C 0xB7B2 num_sala: sala actual
+C 0xB7B8 vidas: vidas que quedan
+C 0xB7BD sala_nueva: 1 = entra en la sala por primera vez
+C 0xB7C1 musica_puesta: 1 = la musica ya esta sonando
+C 0xB7C5 si la musica ya esta sonando
+C 0xB7C8 musica_puesta: 1 = la musica ya esta sonando
+C 0xB7CB pone las tres voces al principio y engancha musica_int
+C 0xB7CE salas de techo bajo: la cabeza se mira mas arriba
+C 0xB7ED en las salas 0x13 y 0x14 los pies van un punto mas arriba
+C 0xB7EF alto_pies: distancia de la y del caballero a sus pies: 0x31, o 0x30
+C 0xB7F4 alto_cabeza: distancia de la y a la cabeza: 0x0A, o 3
+C 0xB7F8 destello
+C 0xB7FD es_rana: 1 = es rana
+C 0xB800 pers_y: y del personaje
+C 0xB803 la rana mide la mitad: se baja para que toque suelo
+C 0xB805 pers_y: y del personaje
+C 0xB808 mira_izq: 1 = mira a la izquierda
+C 0xB80C si mira a la izquierda
+C 0xB80E dibujo mirando a la derecha
+C 0xB811 dibujo mirando a la izquierda
+C 0xB813 pers_dibujo: postura del personaje
+C 0xB819 24 sprites de 16x16: seis posturas de cuatro
+C 0xB822 pers_y: y del personaje
+C 0xB825 dos filas de 16 puntos
+C 0xB828 pers_x: x del personaje
+C 0xB82B dos columnas de 16 puntos
+C 0xB82E cuatro dibujos seguidos
+C 0xB831 el color de los cuatro sprites
+C 0xB836 verde
+C 0xB84A 120 cuadros
+C 0xB84F final_telefono
+C 0xB852 mensaje_de_sala
+C 0xB855 mira_izq: 1 = mira a la izquierda
+C 0xB863 atributos del sprite 0 (y)
+C 0xB869 36 variables a cero
+C 0xB86B B variables desde mira_izq
+C 0xB86E carga_sala
+C 0xB871 copia a su sitio la ficha de la sala
+C 0xB874 atributos del sprite 8 (y)
+C 0xB87A los tres sprites del caballero, fuera
+C 0xB884 ensena_sprites
+C 0xB887 num_sala: sala actual
+C 0xB88C prepara_muro
+C 0xB88F 40 pasadas
+C 0xB896 F1 la corta
+C 0xB89A en las salas de suelo fijo, todos
+C 0xB89D plantas, antorchas y velas: hasta dos por sala
+C 0xB8A0 sube_burbuja
+C 0xB8A3 num_sala: sala actual
+C 0xB8A8 mueve_muro (sala 0x14)
+C 0xB8AB el mismo ritmo que jugando
+C 0xB8B1 a la sala siguiente
+C 0xB8B4 num_sala: sala actual
+C 0xB8B7 no ensena la del final
+C 0xB8BC color_pisado: color de la ultima casilla que se ha mirado
+C 0xB8BF el ultimo color pisado
+C 0xB8C2 es_rana: 1 = es rana
+C 0xB8C6 si es rana
+C 0xB8C7 solo con y por debajo de 0x8A
+C 0xB8D5 muerto: 1 = lo ha matado algo
+C 0xB8D9 en_escalera: 1 = va por la escalera
+C 0xB8DC por la escalera manda otra rutina
+C 0xB8DD si va por la escalera
+C 0xB8DE saltando: 1 = salta
+C 0xB8E1 en el aire no se cambia de idea
+C 0xB8E2 si salta
+C 0xB8E3 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xB8E6 cayendo tampoco
+C 0xB8E7 si no hay suelo bajo los pies
+C 0xB8E8 mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xB8EB el boton: 0xFF pulsado
+C 0xB8EE boton: 0xFF = boton apretado
+C 0xB8F5 espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xB8F8 con la espada a medias no se anda
+C 0xB8FB a medio paso no se atiende
+C 0xB901 anda_der: 1 = anda a la derecha
+C 0xB905 si anda a la derecha
+C 0xB906 anda_izq: 1 = anda a la izquierda
+C 0xB90A si anda a la izquierda
+C 0xB90B mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xB90E direccion: 1 arriba, 3 derecha, 7 izquierda
+C 0xB911 arriba salta
+C 0xB917 saltando: 1 = salta
+C 0xB91B quieto
+C 0xB91C anda_der: 1 = anda a la derecha
+C 0xB91F anda_izq: 1 = anda a la izquierda
+C 0xB922 saltando: 1 = salta
+C 0xB927 es_rana: 1 = es rana
+C 0xB92B si es rana
+C 0xB938 anda_izq: 1 = anda a la izquierda
+C 0xB93B mira_izq: 1 = mira a la izquierda
+C 0xB93F si mira a la izquierda
+C 0xB942 se da la vuelta
+C 0xB94C anda_der: 1 = anda a la derecha
+C 0xB94F mira_izq: 1 = mira a la izquierda
+C 0xB956 mira_izq: 1 = mira a la izquierda
+C 0xB967 A por diez vueltas
+C 0xB973 dibujos 0x30 a 0x5C: mirando a la izquierda
+C 0xB975 pers_dibujo: postura del personaje
+C 0xB97A anda_izq: 1 = anda a la izquierda
+C 0xB97D mira_izq: 1 = mira a la izquierda
+C 0xB981 dibujos 0 a 0x2C: mirando a la derecha
+C 0xB982 pers_dibujo: postura del personaje
+C 0xB985 mira_izq: 1 = mira a la izquierda
+C 0xB989 anda_der: 1 = anda a la derecha
+C 0xB98D pers_x: x del personaje
+C 0xB990 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xB994 si no: corre el suelo, no el personaje
+C 0xB997 el personaje anda a la derecha: cinco filas corren un punto a la izquierda
+C 0xB99B suelo_corre: 1 = corre el suelo, no el personaje
+C 0xB99E sigue corriendo el suelo
+C 0xB99F si corre el suelo, no el personaje
+C 0xB9A1 pared_der: 1 = pared a la derecha
+C 0xB9A4 hay pared
+C 0xB9A5 si pared a la derecha
+C 0xB9A8 un punto
+C 0xB9AA los tres sprites en la misma x
+C 0xB9AD cambia de postura cada dos pasadas
+C 0xB9B0 cada dos pasadas mira si se ha soltado la direccion
+C 0xB9B3 cabeza, torso y piernas: tres dibujos seguidos
+C 0xB9B6 prepara la prueba de la pasada siguiente
+C 0xB9BA pared_der: 1 = pared a la derecha
+C 0xB9BF cuenta_postura: pasadas con la misma postura
+C 0xB9C9 pers_dibujo: postura del personaje
+C 0xB9CD cuatro posturas: 0, 0x0C, 0x18 y 0x24
+C 0xB9D1 tres sprites por postura
+C 0xB9D7 sonido_paso
+C 0xB9DA cuenta_mando: pasadas desde que miro el mando
+C 0xB9E4 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xB9E7 sin suelo se para
+C 0xB9E8 si no hay suelo bajo los pies
+C 0xB9EA mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xB9FB anda_der: 1 = anda a la derecha
+C 0xB9FE anda_izq: 1 = anda a la izquierda
+C 0xBA01 cayendo: 1 = cae sin haber saltado
+C 0xBA05 anda_der: 1 = anda a la derecha
+C 0xBA09 si no: anda a la derecha
+C 0xBA0C anda_izq: 1 = anda a la izquierda
+C 0xBA10 si no: anda a la izquierda
+C 0xBA13 pers_x: x del personaje
+C 0xBA16 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBA1A si no: corre el suelo, no el personaje
+C 0xBA1D lo mismo andando a la izquierda
+C 0xBA21 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBA25 si corre el suelo, no el personaje
+C 0xBA27 pared_izq: 1 = pared a la izquierda
+C 0xBA2A hay pared
+C 0xBA2B si pared a la izquierda
+C 0xBA2E un punto
+C 0xBA30 los tres sprites en la misma x
+C 0xBA33 cambia de postura cada dos pasadas
+C 0xBA36 cada dos pasadas mira si se ha soltado la direccion
+C 0xBA39 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBA40 pared_izq: 1 = pared a la izquierda
+C 0xBA45 no toca los registros de quien llama
+C 0xBA46 pers_dibujo: postura del personaje
+C 0xBA49 atributos del sprite 8 (dibujo)
+C 0xBA64 atributos del sprite 8 (x)
+C 0xBA6B resto: no suma nada
+C 0xBA7C atributos del sprite 8 (y)
+C 0xBA90 suelo_tierra: pagina de la VRAM de las cuatro filas de suelo
+C 0xBA93 pagina de la VRAM con el dibujo del suelo
+C 0xBA96 corre_vram: su sitio en la VRAM
+C 0xBA99 copia en RAM
+C 0xBA9C corre_ram: copia en RAM de lo que corre
+C 0xBAA0 cuatro filas
+C 0xBAA3 corre_bytes: bytes que ocupa lo que corre
+C 0xBAA9 corre_filas: filas que corren
+C 0xBAAC la lee solo la primera vez
+C 0xBAAF la corre
+C 0xBAB2 y la devuelve
+C 0xBAB5 suelo_hierba: pagina de la VRAM de la fila de hierba; 0 = el suelo no corre
+C 0xBAB8 y otra fila mas, la hierba
+C 0xBABB corre_vram: su sitio en la VRAM
+C 0xBAC1 corre_ram: copia en RAM de lo que corre
+C 0xBAC8 corre_bytes: bytes que ocupa lo que corre
+C 0xBACE corre_filas: filas que corren
+C 0xBAD4 da la vuelta: lo que sale por un lado entra por el otro
+C 0xBADA tiene_suelo: 1 = el suelo ya esta copiado en RAM
+C 0xBADE si el suelo ya esta copiado en RAM
+C 0xBAE1 tiene_suelo: 1 = el suelo ya esta copiado en RAM
+C 0xBAE7 tiene_hierba: 1 = la hierba ya esta copiada en RAM
+C 0xBAEB si la hierba ya esta copiada en RAM
+C 0xBAEE tiene_hierba: 1 = la hierba ya esta copiada en RAM
+C 0xBAF7 corre_ram: copia en RAM de lo que corre
+C 0xBAFA corre_filas: filas que corren
+C 0xBB02 ocho lineas por fila
+C 0xBB07 la ultima casilla de la fila
+C 0xBB0B el bit que sale por la izquierda entra por la derecha
+C 0xBB0D 32 casillas
+C 0xBB1E fila siguiente
+C 0xBB23 suelo_corrido: puntos que ha corrido el suelo
+C 0xBB26 cuantos puntos lleva corridos
+C 0xBB27 suelo_corrido: puntos que ha corrido el suelo
+C 0xBB2A una vuelta completa
+C 0xBB2D la sala vuelve a estar como al principio: se puede salir del centro
+C 0xBB2E tiene_suelo: 1 = el suelo ya esta copiado en RAM
+C 0xBB31 tiene_hierba: 1 = la hierba ya esta copiada en RAM
+C 0xBB34 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBB38 corre_ram: copia en RAM de lo que corre
+C 0xBB3B corre_vram: su sitio en la VRAM
+C 0xBB3F corre_bytes: bytes que ocupa lo que corre
+C 0xBB46 suelo_tierra: pagina de la VRAM de las cuatro filas de suelo
+C 0xBB4C corre_vram: su sitio en la VRAM
+C 0xBB52 corre_ram: copia en RAM de lo que corre
+C 0xBB56 cuatro filas
+C 0xBB59 corre_bytes: bytes que ocupa lo que corre
+C 0xBB5F corre_filas: filas que corren
+C 0xBB62 la copia ya esta hecha si tiene_suelo vale 1
+C 0xBB6B suelo_hierba: pagina de la VRAM de la fila de hierba; 0 = el suelo no corre
+C 0xBB71 corre_vram: su sitio en la VRAM
+C 0xBB74 la hierba
+C 0xBB77 corre_ram: copia en RAM de lo que corre
+C 0xBB7E corre_bytes: bytes que ocupa lo que corre
+C 0xBB84 corre_filas: filas que corren
+C 0xBB93 corre_ram: copia en RAM de lo que corre
+C 0xBB96 corre_filas: filas que corren
+C 0xBBA2 la ultima casilla
+C 0xBBA9 su bit de la derecha entra por la izquierda
+C 0xBBC0 suelo_corrido: puntos que ha corrido el suelo
+C 0xBBC4 suelo_corrido: puntos que ha corrido el suelo
+C 0xBBC7 al llegar a 250 puntos se acaba
+C 0xBBCE espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xBBD1 mira_izq: 1 = mira a la izquierda
+C 0xBBD4 espada_lado: hacia donde miraba al sacar la espada
+C 0xBBD7 primera postura con la espada
+C 0xBBD9 pers_dibujo: postura del personaje
+C 0xBBDC cabeza, torso y piernas: tres dibujos seguidos
+C 0xBBDF pers_dibujo: postura del personaje
+C 0xBBE2 ya esta fuera
+C 0xBBE8 pers_dibujo: postura del personaje
+C 0xBBEB a la mitad suena y se ve la hoja
+C 0xBBED el sprite 11, delante del caballero
+C 0xBBF0 al final la hoja se esconde
+C 0xBBF5 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBBFA espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xBBFE sonido_espada
+C 0xBC01 atributos del sprite 11 (y)
+C 0xBC04 pers_y: y del personaje
+C 0xBC07 a la altura del brazo
+C 0xBC0D pers_x: x del personaje
+C 0xBC11 espada_lado: hacia donde miraba al sacar la espada
+C 0xBC18 a la derecha del cuerpo
+C 0xBC1D o a la izquierda
+C 0xBC23 dibujo 0x78: la hoja
+C 0xBC29 blanca
+C 0xBC2E espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xBC35 boton: 0xFF = boton apretado
+C 0xBC3D espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xBC40 pers_dibujo: postura del personaje
+C 0xBC49 pers_dibujo: postura del personaje
+C 0xBC4C al guardarla vuelve a verse la hoja: tambien da
+C 0xBC4E el sprite 11, delante del caballero
+C 0xBC56 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBC59 postura de estar de pie
+C 0xBC5B pers_dibujo: postura del personaje
+C 0xBC5E cabeza, torso y piernas: tres dibujos seguidos
+C 0xBC62 espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xBC66 atributos del sprite 11 (y)
+C 0xBC69 fuera de la pantalla
+C 0xBC70 en_el_salto: 1 = ha despegado
+C 0xBC73 salto_en_marcha: 1 = en pleno salto
+C 0xBC76 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBC79 suena
+C 0xBC7C la tabla del caballero
+C 0xBC7F es_rana: 1 = es rana
+C 0xBC83 si no: es rana
+C 0xBC85 la de la rana
+C 0xBC88 salto_tabla: por donde va la tabla del salto
+C 0xBC8B 40 pasos
+C 0xBC8D salto_queda: pasos que le quedan al salto
+C 0xBC91 un paso menos
+C 0xBC94 pared a la derecha
+C 0xBC97 pared a la izquierda
+C 0xBC9A techo
+C 0xBC9D salto_tabla: por donde va la tabla del salto
+C 0xBCA4 salto_tabla: por donde va la tabla del salto
+C 0xBCA8 el tono sigue al salto
+C 0xBCAC subiendo, mientras no se diga otra cosa
+C 0xBCAD tono_grave: 1 = bajando: el tono se hace grave
+C 0xBCB2 en_el_salto: 1 = ha despegado
+C 0xBCB5 ya esta en el aire
+C 0xBCB6 si ha despegado
+C 0xBCB8 postura de agacharse
+C 0xBCBA pers_dibujo: postura del personaje
+C 0xBCBD cabeza, torso y piernas: tres dibujos seguidos
+C 0xBCC0 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBCC4 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBCC7 cuatro pasadas agachado
+C 0xBCCB postura de despegue
+C 0xBCCD pers_dibujo: postura del personaje
+C 0xBCD0 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBCD3 40 pasos sacados de una tabla
+C 0xBCD6 salto_queda: pasos que le quedan al salto
+C 0xBCD9 en los tres ultimos pasos
+C 0xBCDB alarga la caida hasta que haya suelo
+C 0xBCDE salto_queda: pasos que le quedan al salto
+C 0xBCE1 ultimo paso
+C 0xBCE5 salto_en_marcha: 1 = en pleno salto
+C 0xBCE8 agachado otra vez
+C 0xBCEA pers_dibujo: postura del personaje
+C 0xBCED cabeza, torso y piernas: tres dibujos seguidos
+C 0xBCF0 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBCF4 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBCF7 cuatro pasadas
+C 0xBCFE de pie
+C 0xBD00 pers_dibujo: postura del personaje
+C 0xBD03 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBD06 pers_y: y del personaje
+C 0xBD0D pers_y: y del personaje
+C 0xBD10 cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xBD15 A por diez vueltas
+C 0xBD18 C = avance en x, B = subida en y; vuelve con M si sube
+C 0xBD1B al bajar busca el suelo
+C 0xBD1E mira_izq: 1 = mira a la izquierda
+C 0xBD22 si no: mira a la izquierda
+C 0xBD24 techo: 1 = techo encima
+C 0xBD27 choca con el techo
+C 0xBD28 si techo encima
+C 0xBD2A pared_izq: 1 = pared a la izquierda
+C 0xBD2D pared a la izquierda
+C 0xBD2E si pared a la izquierda
+C 0xBD30 pers_y: y del personaje
+C 0xBD34 pers_y: y del personaje
+C 0xBD37 cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xBD3A suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBD3E si no: corre el suelo, no el personaje
+C 0xBD41 en el centro corre el suelo en vez del personaje
+C 0xBD45 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBD49 si corre el suelo, no el personaje
+C 0xBD4A pers_x: x del personaje
+C 0xBD4E pers_x: x del personaje
+C 0xBD51 los tres sprites en la misma x
+C 0xBD56 salto_queda: pasos que le quedan al salto
+C 0xBD5A en_el_salto: 1 = ha despegado
+C 0xBD5D saltando: 1 = salta
+C 0xBD60 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xBD63 sin_postura_caer: 1 = no cambia de postura al caer
+C 0xBD66 salto_en_marcha: 1 = en pleno salto
+C 0xBD6A pared_izq: 1 = pared a la izquierda
+C 0xBD6E si pared a la izquierda
+C 0xBD71 si sube, se queda a la misma altura
+C 0xBD78 techo: 1 = techo encima
+C 0xBD7C si techo encima
+C 0xBD7E sin avanzar
+C 0xBD82 techo: 1 = techo encima
+C 0xBD85 techo
+C 0xBD86 si techo encima
+C 0xBD88 pared_der: 1 = pared a la derecha
+C 0xBD8B pared a la derecha
+C 0xBD8C si pared a la derecha
+C 0xBD8E pers_y: y del personaje
+C 0xBD92 pers_y: y del personaje
+C 0xBD95 cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xBD98 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBD9C si no: corre el suelo, no el personaje
+C 0xBD9F el personaje anda a la derecha: cinco filas corren un punto a la izquierda
+C 0xBDA3 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBDA7 si corre el suelo, no el personaje
+C 0xBDA8 pers_x: x del personaje
+C 0xBDAC pers_x: x del personaje
+C 0xBDAF los tres sprites en la misma x
+C 0xBDB2 pared_der: 1 = pared a la derecha
+C 0xBDB6 si pared a la derecha
+C 0xBDC1 techo: 1 = techo encima
+C 0xBDC5 techo y pared a la vez: se acaba el salto
+C 0xBDCD en_el_aire = 1 si no hay nada bajo los pies
+C 0xBDD3 tono_grave: 1 = bajando: el tono se hace grave
+C 0xBDD6 sin_postura_caer: 1 = no cambia de postura al caer
+C 0xBDDA si no cambia de postura al caer
+C 0xBDDC postura de caer
+C 0xBDDE pers_dibujo: postura del personaje
+C 0xBDE1 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBDE4 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xBDE7 sigue en el aire
+C 0xBDE8 si no hay suelo bajo los pies
+C 0xBDE9 al suelo: el paso siguiente es el ultimo
+C 0xBDEB salto_queda: pasos que le quedan al salto
+C 0xBDEE deja los pies justo encima de la fila
+C 0xBDF4 salto_tabla: por donde va la tabla del salto
+C 0xBDF8 diez bytes, cinco parejas
+C 0xBDFB salto_tabla: por donde va la tabla del salto
+C 0xBE00 salto_queda: pasos que le quedan al salto
+C 0xBE04 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBE07 con el suelo corriendo no hace falta
+C 0xBE08 si corre el suelo, no el personaje
+C 0xBE09 pers_x: x del personaje
+C 0xBE0C dos puntos a la izquierda del cuerpo
+C 0xBE0F es_rana: 1 = es rana
+C 0xBE13 si es rana
+C 0xBE15 pers_y: y del personaje
+C 0xBE18 el caballero, desde y + 11 hasta y + 46
+C 0xBE1A prueba_hasta: ultimo punto que se mira
+C 0xBE21 pers_y: y del personaje
+C 0xBE24 la rana, 22 puntos
+C 0xBE26 prueba_hasta: ultimo punto que se mira
+C 0xBE2D pared_izq: 1 = pared a la izquierda
+C 0xBE30 de tres en tres puntos
+C 0xBE33 prueba_hasta: ultimo punto que se mira
+C 0xBE36 hasta los pies
+C 0xBE38 A = color de la casilla en x = C, y = E; lo apunta en color_pisado
+C 0xBE3B color_lado: color de la ultima casilla que se ha mirado de lado
+C 0xBE3E el papel de la casilla
+C 0xBE44 hay pared
+C 0xBE46 pared_izq: 1 = pared a la izquierda
+C 0xBE4A suelo_corre: 1 = corre el suelo, no el personaje
+C 0xBE4E si corre el suelo, no el personaje
+C 0xBE4F pers_x: x del personaje
+C 0xBE52 18 puntos a la derecha: el ancho del cuerpo
+C 0xBE55 es_rana: 1 = es rana
+C 0xBE59 si es rana
+C 0xBE5B pers_y: y del personaje
+C 0xBE60 prueba_hasta: ultimo punto que se mira
+C 0xBE67 pers_y: y del personaje
+C 0xBE6C prueba_hasta: ultimo punto que se mira
+C 0xBE70 la rana es 16 puntos mas ancha
+C 0xBE73 prueba_hasta: ultimo punto que se mira
+C 0xBE7A pared_der: 1 = pared a la derecha
+C 0xBE80 prueba_hasta: ultimo punto que se mira
+C 0xBE85 A = color de la casilla en x = C, y = E; lo apunta en color_pisado
+C 0xBE88 color_lado: color de la ultima casilla que se ha mirado de lado
+C 0xBE93 pared_der: 1 = pared a la derecha
+C 0xBE97 altura de los pies
+C 0xBE9A pers_x: x del personaje
+C 0xBEA0 es_rana: 1 = es rana
+C 0xBEA4 si es rana
+C 0xBEA6 pers_y: y del personaje
+C 0xBEAC pers_y: y del personaje
+C 0xBEAF los pies de la rana, 25 puntos mas abajo
+C 0xBEB3 entre x + 2 y x + 16
+C 0xBEB5 prueba_hasta: ultimo punto que se mira
+C 0xBEBA en_el_aire: 1 = no hay suelo bajo los pies
+C 0xBEBD de dos en dos puntos
+C 0xBEBF prueba_hasta: ultimo punto que se mira
+C 0xBEC4 A = color de la casilla en x = C, y = E; lo apunta en color_pisado
+C 0xBEC7 papel 0: se cae por ahi
+C 0xBECD hay suelo
+C 0xBECE en_el_aire: 1 = no hay suelo bajo los pies
+C 0xBED2 altura de la cabeza
+C 0xBED5 pers_x: x del personaje
+C 0xBED9 pers_y: y del personaje
+C 0xBEDE es_rana: 1 = es rana
+C 0xBEE2 si no: es rana
+C 0xBEE5 la rana, desde su y
+C 0xBEE8 los 16 puntos de ancho
+C 0xBEEA prueba_hasta: ultimo punto que se mira
+C 0xBEEE techo: 1 = techo encima
+C 0xBEF3 prueba_hasta: ultimo punto que se mira
+C 0xBEF8 A = color de la casilla en x = C, y = E; lo apunta en color_pisado
+C 0xBF03 techo: 1 = techo encima
+C 0xBF08 la fila de casillas es la parte alta de la direccion
+C 0xBF0F la linea dentro de la casilla
+C 0xBF13 la columna, por ocho bytes
+C 0xBF17 parte baja de la direccion
+C 0xBF1A en la tabla de colores
+C 0xBF1C para leer
+C 0xBF20 dos esperas para el VDP
+C 0xBF25 color_pisado: color de la ultima casilla que se ha mirado
+C 0xBF29 saltando: 1 = salta
+C 0xBF2C saltando manda el salto
+C 0xBF2D si salta
+C 0xBF2F anda_der: 1 = anda a la derecha
+C 0xBF32 anda_izq: 1 = anda a la izquierda
+C 0xBF35 cayendo: 1 = cae sin haber saltado
+C 0xBF38 ya venia cayendo
+C 0xBF39 si cae sin haber saltado
+C 0xBF3D cayendo: 1 = cae sin haber saltado
+C 0xBF40 el tono, hacia el grave
+C 0xBF43 sonido_salto
+C 0xBF46 es_rana: 1 = es rana
+C 0xBF4A si no: es rana
+C 0xBF4C la rana encogida
+C 0xBF50 B = dibujo a la derecha, C = a la izquierda
+C 0xBF55 postura de caer
+C 0xBF57 pers_dibujo: postura del personaje
+C 0xBF5A cabeza, torso y piernas: tres dibujos seguidos
+C 0xBF5D tono_salto
+C 0xBF60 pers_y: y del personaje
+C 0xBF65 pers_y: y del personaje
+C 0xBF68 en_el_aire = 1 si no hay nada bajo los pies
+C 0xBF6B en_el_aire: 1 = no hay suelo bajo los pies
+C 0xBF6F si no hay suelo bajo los pies
+C 0xBF71 pers_y: y del personaje
+C 0xBF74 ha tocado suelo: sube dos de los tres
+C 0xBF76 pers_y: y del personaje
+C 0xBF79 pers_y: y del personaje
+C 0xBF7D es_rana: 1 = es rana
+C 0xBF81 si es rana
+C 0xBF84 cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xBF8A dos filas de 16 puntos
+C 0xBF8D en_el_aire = 1 si no hay nada bajo los pies
+C 0xBF90 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xBF94 si no: no hay suelo bajo los pies
+C 0xBF99 cayendo: 1 = cae sin haber saltado
+C 0xBF9C es_rana: 1 = es rana
+C 0xBFA0 si es rana
+C 0xBFA2 postura de pie
+C 0xBFA4 pers_dibujo: postura del personaje
+C 0xBFA7 cabeza, torso y piernas: tres dibujos seguidos
+C 0xBFB0 B = dibujo a la derecha, C = a la izquierda
+C 0xBFB3 num_sala: sala actual
+C 0xBFB6 con musica no se toca el PSG
+C 0xBFBC registros 2 a 13; el ultimo se lee ya de la instruccion siguiente
+C 0xBFC1 HL = registros 2 a 13, sin el 8
+C 0xC07F diez bytes por sala
+C 0xC085 30 salas
+C 0xC087 num_sala: sala actual
+C 0xC090 sala_izq: sala a la izquierda
+C 0xC098 anima_cuantos: dibujos animados de la sala: 0, 1 o 2
+C 0xC09B sin animacion
+C 0xC09E anima_cuadros: cuadros del primero: 2 o 4
+C 0xC0A1 su direccion, primero el byte alto
+C 0xC0A2 anima_donde: donde va en la VRAM el primero
+C 0xC0A6 anima_cuantos: dibujos animados de la sala: 0, 1 o 2
+C 0xC0A9 17 bytes, aunque la ficha sea mas corta
+C 0xC0AF pers_x: x del personaje
+C 0xC0B2 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC0B6 si no: corre el suelo, no el personaje
+C 0xC0B9 el personaje anda a la derecha: cinco filas corren un punto a la izquierda
+C 0xC0BD suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC0C1 si corre el suelo, no el personaje
+C 0xC0C3 pared_der: 1 = pared a la derecha
+C 0xC0C6 pared
+C 0xC0C7 si pared a la derecha
+C 0xC0CC dos columnas de 16 puntos
+C 0xC0CF dos posturas a cada lado
+C 0xC0D2 cuatro dibujos seguidos
+C 0xC0D5 como sigue_andando
+C 0xC0DC pared_der: 1 = pared a la derecha
+C 0xC0E1 cuenta_postura: pasadas con la misma postura
+C 0xC0EB pers_dibujo: postura del personaje
+C 0xC0EE mira_izq: 1 = mira a la izquierda
+C 0xC0F2 si mira a la izquierda
+C 0xC0F9 encogida
+C 0xC0FE sonido_paso
+C 0xC10B sonido_paso
+C 0xC10E cuenta_mando: pasadas desde que miro el mando
+C 0xC118 en_el_aire: 1 = no hay suelo bajo los pies
+C 0xC11C si no hay suelo bajo los pies
+C 0xC11E mando: 0 cursores, 1 joystick, 3 demostracion
+C 0xC135 B = dibujo a la derecha, C = a la izquierda
+C 0xC138 anda_der: 1 = anda a la derecha
+C 0xC13C si no: anda a la derecha
+C 0xC13F anda_izq: 1 = anda a la izquierda
+C 0xC143 si no: anda a la izquierda
+C 0xC146 pers_x: x del personaje
+C 0xC149 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC14D si no: corre el suelo, no el personaje
+C 0xC150 lo mismo andando a la izquierda
+C 0xC154 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC158 si corre el suelo, no el personaje
+C 0xC15A pared_izq: 1 = pared a la izquierda
+C 0xC15D pared
+C 0xC15E si pared a la izquierda
+C 0xC163 dos columnas de 16 puntos
+C 0xC166 dos posturas a cada lado
+C 0xC169 cuatro dibujos seguidos
+C 0xC16C como sigue_andando
+C 0xC173 pared_izq: 1 = pared a la izquierda
+C 0xC178 atributos del sprite 8 (dibujo)
+C 0xC180 pers_dibujo: postura del personaje
+C 0xC18C atributos del sprite 8 (x)
+C 0xC1A8 atributos del sprite 8 (y)
+C 0xC1C4 anima_cuantos: dibujos animados de la sala: 0, 1 o 2
+C 0xC1C7 esta sala no tiene
+C 0xC1CD el segundo dibujo
+C 0xC1D0 anima_cuenta: pasadas del primero
+C 0xC1D5 cada tres pasadas
+C 0xC1D8 por que cuadro va
+C 0xC1DD anima_donde: donde va en la VRAM el primero
+C 0xC1E1 anima_cuadros: cuadros del primero: 2 o 4
+C 0xC1E4 de cuatro cuadros
+C 0xC1EC anima_dib_a: primer cuadro
+C 0xC1F4 anima_dib_b: segundo cuadro
+C 0xC1FA HL = dibujo, DE = donde; antes mira si toca al personaje
+C 0xC207 anima_dib_a: primer cuadro
+C 0xC20F anima_dib_b: segundo cuadro
+C 0xC217 anima_dib_c: tercer cuadro, o el segundo del otro dibujo
+C 0xC21F anima_dib_d: cuarto cuadro, o el primero del otro dibujo
+C 0xC225 HL = dibujo, DE = donde; antes mira si toca al personaje
+C 0xC228 anima_cuenta_2: pasadas del segundo
+C 0xC232 anima_donde_2: donde va en la VRAM el segundo
+C 0xC236 anima_cual_2: cuadro puesto del segundo
+C 0xC23D anima_dib_d: cuarto cuadro, o el primero del otro dibujo
+C 0xC245 anima_dib_c: tercer cuadro, o el segundo del otro dibujo
+C 0xC251 el dibujo animado mata: D = fila, E = x, A = filas, C = ancho
+C 0xC254 pinta_filas_2
+C 0xC25B suelo_hierba: pagina de la VRAM de la fila de hierba; 0 = el suelo no corre
+C 0xC25E en las de suelo movil los lleva enemigos_de_paso
+C 0xC261 cuantos hay
+C 0xC267 tantos pasos por pasada como su velocidad
+C 0xC26C muerto: 1 = lo ha matado algo
+C 0xC26F si uno lo ha tocado, no sigue
+C 0xC270 si no: lo ha matado algo
+C 0xC277 13 bytes por enemigo
+C 0xC282 anima, choca y mueve un punto
+C 0xC289 pasadas desde el ultimo cambio de dibujo
+C 0xC28F su ritmo
+C 0xC29B mismos dibujos a los dos lados
+C 0xC2A3 ultimo cuadro
+C 0xC2AD vaiven: 1 = los cuadros del enemigo van hacia atras
+C 0xC2B1 si no: los cuadros del enemigo van hacia atras
+C 0xC2BD vaiven: 1 = los cuadros del enemigo van hacia atras
+C 0xC2CF vaiven: 1 = los cuadros del enemigo van hacia atras
+C 0xC2D8 HL = atributos de su primer sprite
+C 0xC2DC toca al personaje?
+C 0xC2E0 es_rana: 1 = es rana
+C 0xC2E3 la rana no lleva espada
+C 0xC2E4 si es rana
+C 0xC2E9 ya estaba muerto
+C 0xC2ED le da la espada?
+C 0xC2F1 espada_acierta: 1 = la espada toca al enemigo
+C 0xC2F5 si no: la espada toca al enemigo
+C 0xC312 de un sprite
+C 0xC317 de dos
+C 0xC31C de cuatro
+C 0xC324 C sprites con dibujos seguidos
+C 0xC32B en diagonal
+C 0xC32D rebota en un rectangulo; cuatro sentidos
+C 0xC333 va hacia el maximo o vuelve?
+C 0xC339 eje 0: x; eje 1: y, que ninguna sala usa
+C 0xC340 su maximo
+C 0xC346 en x o en y
+C 0xC359 su minimo
+C 0xC35F en x o en y
+C 0xC37D pon_x_enemigo
+C 0xC39F cambia_dibujos: 1 = el enemigo en diagonal cambia de dibujos al girar
+C 0xC3A3 si no: el enemigo en diagonal cambia de dibujos al girar
+C 0xC3A5 detras de los del caballero
+C 0xC3B1 si el sentido nuevo es el contrario del que traia, no cambia
+C 0xC3BD cada sentido tiene los suyos: se intercambian
+C 0xC3D2 1: arriba y a la derecha
+C 0xC3D5 2: arriba y a la izquierda
+C 0xC3D8 3: abajo y a la derecha
+C 0xC3DB 0 o 4: abajo y a la izquierda
+C 0xC3DE borde de abajo
+C 0xC3E4 borde izquierdo
+C 0xC3F4 borde derecho
+C 0xC3FE borde de arriba
+C 0xC41F dibujos volando a la derecha
+C 0xC422 carga los dibujos del otro lado encima
+C 0xC429 dibujos volando a la izquierda
+C 0xC42C carga los dibujos del otro lado encima
+C 0xC436 carga los dibujos del otro lado encima
+C 0xC440 carga los dibujos del otro lado encima
+C 0xC448 pon_x_enemigo
+C 0xC451 pon_y_enemigo
+C 0xC454 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC458 si no: corre el suelo, no el personaje
+C 0xC45A anda_der: 1 = anda a la derecha
+C 0xC45E si anda a la derecha
+C 0xC45F anda_izq: 1 = anda a la izquierda
+C 0xC463 si anda a la izquierda
+C 0xC464 salto_en_marcha: 1 = en pleno salto
+C 0xC468 si en pleno salto
+C 0xC469 num_sala: sala actual
+C 0xC46C en la sala 0x14 el muro ya gasta bastante
+C 0xC46F 24 vueltas de 130
+C 0xC47D en_el_salto: 1 = ha despegado
+C 0xC481 si ha despegado
+C 0xC483 dibujos a la derecha
+C 0xC485 y a la izquierda
+C 0xC487 B = dibujo a la derecha, C = a la izquierda
+C 0xC48A cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xC48E cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xC491 cuatro pasadas encogida
+C 0xC495 estirada
+C 0xC499 B = dibujo a la derecha, C = a la izquierda
+C 0xC49C 40 pasos sacados de una tabla
+C 0xC49F salto_queda: pasos que le quedan al salto
+C 0xC4A4 vuelve cinco pasos atras en la tabla
+C 0xC4A7 salto_queda: pasos que le quedan al salto
+C 0xC4AE salto_en_marcha: 1 = en pleno salto
+C 0xC4B5 B = dibujo a la derecha, C = a la izquierda
+C 0xC4B8 cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xC4BC cuenta_agachado: pasadas agachado antes o despues del salto
+C 0xC4CA mira_izq: 1 = mira a la izquierda
+C 0xC4CE si mira a la izquierda
+C 0xC4D4 pers_dibujo: postura del personaje
+C 0xC4D9 cuatro dibujos seguidos
+C 0xC4DC pers_y: y del personaje
+C 0xC4E3 pers_y: y del personaje
+C 0xC4E6 dos filas de 16 puntos
+C 0xC4EB A por diez vueltas
+C 0xC4EE C = avance en x, B = subida en y; vuelve con M si sube
+C 0xC4F1 al bajar busca el suelo
+C 0xC4F4 mira_izq: 1 = mira a la izquierda
+C 0xC4F8 si no: mira a la izquierda
+C 0xC4FA techo: 1 = techo encima
+C 0xC4FD techo
+C 0xC4FE si techo encima
+C 0xC500 pared_izq: 1 = pared a la izquierda
+C 0xC503 pared a la izquierda
+C 0xC504 si pared a la izquierda
+C 0xC506 pers_y: y del personaje
+C 0xC50A pers_y: y del personaje
+C 0xC50D dos filas de 16 puntos
+C 0xC510 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC514 si no: corre el suelo, no el personaje
+C 0xC517 lo mismo andando a la izquierda
+C 0xC51B suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC51F si corre el suelo, no el personaje
+C 0xC520 pers_x: x del personaje
+C 0xC524 pers_x: x del personaje
+C 0xC527 dos columnas de 16 puntos
+C 0xC52B pared_izq: 1 = pared a la izquierda
+C 0xC52F techo y pared a la vez: se acaba el salto
+C 0xC53B techo: 1 = techo encima
+C 0xC53F techo y pared a la vez: se acaba el salto
+C 0xC546 techo: 1 = techo encima
+C 0xC549 techo
+C 0xC54A si techo encima
+C 0xC54C pared_der: 1 = pared a la derecha
+C 0xC54F pared a la derecha
+C 0xC550 si pared a la derecha
+C 0xC552 pers_y: y del personaje
+C 0xC556 pers_y: y del personaje
+C 0xC559 dos filas de 16 puntos
+C 0xC55C suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC560 si no: corre el suelo, no el personaje
+C 0xC563 el personaje anda a la derecha: cinco filas corren un punto a la izquierda
+C 0xC567 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC56B si corre el suelo, no el personaje
+C 0xC56C pers_x: x del personaje
+C 0xC570 pers_x: x del personaje
+C 0xC573 dos columnas de 16 puntos
+C 0xC576 pared_der: 1 = pared a la derecha
+C 0xC57A techo y pared a la vez: se acaba el salto
+C 0xC586 techo: 1 = techo encima
+C 0xC58A techo y pared a la vez: se acaba el salto
+C 0xC592 en_el_aire = 1 si no hay nada bajo los pies
+C 0xC598 tono_grave: 1 = bajando: el tono se hace grave
+C 0xC59B en_el_aire: 1 = no hay suelo bajo los pies
+C 0xC59E sigue en el aire
+C 0xC59F si no hay suelo bajo los pies
+C 0xC5A2 salto_queda: pasos que le quedan al salto
+C 0xC5AB paso_1: el primer enemigo de paso va cruzando
+C 0xC5AE el primero va cruzando
+C 0xC5B1 paso_2: el segundo enemigo de paso va cruzando
+C 0xC5B4 el segundo va cruzando
+C 0xC5B7 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC5BA solo mientras corre el suelo
+C 0xC5BB si no: corre el suelo, no el personaje
+C 0xC5BC JIFFY, parte baja: sube uno por cuadro
+C 0xC5BF hasta 99, el primero
+C 0xC5C4 de 100 a 199, el segundo
+C 0xC5CA suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC5CE si no: corre el suelo, no el personaje
+C 0xC5D5 paso_1: el primer enemigo de paso va cruzando
+C 0xC5D8 CALATR: HL = atributos del sprite (IX+5)
+C 0xC5DB en estas salas, su y
+C 0xC5E4 pon_y_enemigo
+C 0xC5EB anima, choca y mueve un punto
+C 0xC5EE CALATR: HL = atributos del sprite (IX+5)
+C 0xC5FD le falta poco para salir: suelta al otro
+C 0xC601 ha salido por la derecha
+C 0xC60C ha salido por la izquierda
+C 0xC612 suelo_corre: 1 = corre el suelo, no el personaje
+C 0xC616 si no: corre el suelo, no el personaje
+C 0xC61D paso_2: el segundo enemigo de paso va cruzando
+C 0xC620 CALATR: HL = atributos del sprite (IX+5)
+C 0xC62C pon_y_enemigo
+C 0xC633 paso_2: el segundo enemigo de paso va cruzando
+C 0xC638 anima, choca y mueve un punto
+C 0xC63B CALATR: HL = atributos del sprite (IX+5)
+C 0xC661 paso_1: el primer enemigo de paso va cruzando
+C 0xC664 sus sprites, fuera de la pantalla hasta que se vuelva a entrar
+C 0xC669 paso_2: el segundo enemigo de paso va cruzando
+C 0xC66C sus sprites, fuera de la pantalla hasta que se vuelva a entrar
+C 0xC675 pers_x: x del personaje
+C 0xC678 borde derecho del caballero
+C 0xC67E es_rana: 1 = es rana
+C 0xC682 si no: es rana
+C 0xC684 y de la rana
+C 0xC690 borde izquierdo
+C 0xC698 pers_y: y del personaje
+C 0xC69B borde de arriba
+C 0xC6A5 si la y paso de 3 a 0xFF en un paso de salto, aqui no es menor que 2 y sale por abajo
+C 0xC6A8 borde de abajo del caballero
+C 0xC6AB es_rana: 1 = es rana
+C 0xC6AF si no: es rana
+C 0xC6B1 y de la rana
+C 0xC6BC entra en la otra por la derecha
+C 0xC6BE es_rana: 1 = es rana
+C 0xC6C2 si no: es rana
+C 0xC6C7 pers_x: x del personaje
+C 0xC6CA sala_izq: sala a la izquierda
+C 0xC6CF entra en la otra por abajo
+C 0xC6D1 pers_y: y del personaje
+C 0xC6D4 sala_arriba: sala de arriba
+C 0xC6D9 entra por la izquierda
+C 0xC6DB pers_x: x del personaje
+C 0xC6DE sala_der: sala a la derecha
+C 0xC6E3 entra por arriba
+C 0xC6E5 pers_y: y del personaje
+C 0xC6E8 sala_abajo: sala de abajo
+C 0xC6EB num_sala: sala actual
+C 0xC6EE guarda como entra, por si muere
+C 0xC6F3 cambia: 1 = ha salido de la sala
+C 0xC6F7 colisiones: 1 = lo matan los enemigos y las trampas
+C 0xC6FA sin colisiones no hay nada que mirar
+C 0xC6FB si no: lo matan los enemigos y las trampas
+C 0xC6FF B = y del enemigo
+C 0xC704 C = su x
+C 0xC705 es_rana: 1 = es rana
+C 0xC709 si es rana
+C 0xC70B pers_x: x del personaje
+C 0xC70E de 14 por la izquierda
+C 0xC712 a 12 por la derecha
+C 0xC716 pers_y: y del personaje
+C 0xC719 de 14 por encima
+C 0xC71D a 40 por debajo
+C 0xC723 pers_x: x del personaje
+C 0xC726 la rana: de 20 por la izquierda a 22 por la derecha
+C 0xC72E pers_y: y del personaje
+C 0xC731 y lo mismo en vertical
+C 0xC73B muerto: 1 = lo ha matado algo
+C 0xC73F mira_izq: 1 = mira a la izquierda
+C 0xC742 estado_guardado: copia de las 25 variables al entrar en la sala
+C 0xC74A psg_guardado: copia de los registros del PSG al entrar en la sala
+C 0xC74D desde el registro 2
+C 0xC757 el volumen del canal A no
+C 0xC760 psg_guardado: copia de los registros del PSG al entrar en la sala
+C 0xC774 estado_guardado: copia de las 25 variables al entrar en la sala
+C 0xC777 mira_izq: 1 = mira a la izquierda
+C 0xC780 espada: 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+C 0xC783 boton: 0xFF = boton apretado
+C 0xC786 muerto: 1 = lo ha matado algo
+C 0xC789 pers_y: y del personaje
+C 0xC78C atributos del sprite 8 (y)
+C 0xC78F cabeza arriba; torso y piernas, 16 y 32 puntos mas abajo
+C 0xC793 pers_x: x del personaje
+C 0xC796 los tres sprites en la misma x
+C 0xC79A pers_dibujo: postura del personaje
+C 0xC79D cabeza, torso y piernas: tres dibujos seguidos
+C 0xC7A0 saltando: 1 = salta
+C 0xC7A3 si entro saltando
+C 0xC7A4 si salta
+C 0xC7A6 cayendo: 1 = cae sin haber saltado
+C 0xC7A9 o cayendo
+C 0xC7AA si no: cae sin haber saltado
+C 0xC7AC recupera tambien su sonido
+C 0xC7AF caballero o rana, con sus dibujos cargados
+C 0xC7B2 por que se ha salido del bucle
+C 0xC7BA colisiones: 1 = lo matan los enemigos y las trampas
+C 0xC7BE si no: lo matan los enemigos y las trampas
+C 0xC7C0 alto en puntos
+C 0xC7C6 pers_y: y del personaje
+C 0xC7C9 su y en puntos
+C 0xC7CF es_rana: 1 = es rana
+C 0xC7D3 si es rana
+C 0xC7DC alto del caballero
+C 0xC7E2 ahora la x
+C 0xC7E4 su ancho
+C 0xC7EF alto de la rana
+C 0xC7F7 y su ancho
+C 0xC807 muerto: 1 = lo ha matado algo
+C 0xC80F color_pisado: color de la ultima casilla que se ha mirado
+C 0xC812 el color de los altares
+C 0xC815 num_sala: sala actual
+C 0xC818 Merlin
+C 0xC81C Neptuno
+C 0xC820 el dragon
+C 0xC824 queda el rey: pide la voz
+C 0xC827 y lleva a la sala del final
+C 0xC82B ficha_fuego: objeto del mundo 1: 0 sin coger, 1 cogido, 2 usado
+C 0xC82F sin el fuego no hace nada
+C 0xC831 es_rana: 1 = es rana
+C 0xC834 ya es rana
+C 0xC835 si es rana
+C 0xC836 el altar de Merlin, sala 2
+C 0xC839 pide el espejo
+C 0xC83C y lleva a la primera sala del mundo 3
+C 0xC840 pide el elixir
+C 0xC843 y lleva a la primera sala del mundo 4
+C 0xC847 no lo tiene
+C 0xC849 el objeto queda gastado: 2
+C 0xC84B num_sala: sala actual
+C 0xC850 cambia: 1 = ha salido de la sala
+C 0xC853 cambia_mundo: 1 = un altar lo ha llevado a otro mundo
+C 0xC856 sala por estrenar
+C 0xC859 da igual: estrena_sala lo vuelve a poner a 0 y entra de caballero

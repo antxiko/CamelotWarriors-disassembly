@@ -1,0 +1,569 @@
+# CAMEL1 (0x4100-0x9E20): ni una instruccion. Dibujos, salas, salidas y enemigos.
+D 0x4100 0x44E0 spr_caballero_der El caballero mirando a la derecha: 31 dibujos de 16x16. Diez posturas de tres (cabeza, torso y piernas) y, el ultimo, la hoja de la espada. Posturas 0, 0x0C, 0x18 y 0x24 andando; 0x30, 0x3C y 0x48 con la espada; 0x54 agachado, 0x60 despegando y 0x6C cayendo
+F 0x4100 8
+D 0x44E0 0x45E0 spr_escalera_der El caballero en la escalera, mirando a la derecha: cuatro posturas de dos dibujos, cabeza y cuerpo. escalera_anima solo pone los numeros 0 y 8: dos posturas, 0x44E0 y 0x4520 con sus cuerpos
+F 0x44E0 8
+D 0x45E0 0x49C0 spr_caballero_izq El caballero mirando a la izquierda, en el mismo orden que 0x4100
+F 0x45E0 8
+D 0x49C0 0x4AC0 spr_escalera_izq El caballero en la escalera, mirando a la izquierda, como 0x44E0
+F 0x49C0 8
+D 0x4AC0 0x4DC0 spr_rana La rana: seis posturas de cuatro dibujos (32x32). Las tres primeras a la derecha y las otras a la izquierda: sentada, encogida y estirada
+F 0x4AC0 8
+D 0x4DC0 0x4E00 zona_enemigos No es un dibujo: aqui copia dibuja_sala (0xB159) la lista de enemigos de la sala, 13 bytes cada uno, y aqui se mueven. Lo que trae la cinta es una lista a medio jugar que se pisa con la primera sala
+D 0x4E00 0x4E80 spr_burbuja La burbuja que sale del agua en las salas 4 y 0x10: cuatro cuadros de un dibujo
+F 0x4E00 8
+D 0x4E80 0x4F00 spr_mariposa Mariposa o polilla: dos cuadros a cada lado
+F 0x4E80 8
+D 0x4F00 0x5000 spr_andarin La bola con patas de las salas 1, 3, 0x0F y 0x11: ocho cuadros
+F 0x4F00 8
+D 0x5000 0x5100 spr_rata El bicho de cola larga de las escaleras, salas 0x18 y 0x1A: dos cuadros de dos dibujos a cada lado
+F 0x5000 8
+D 0x5100 0x51C0 spr_pez_pinchos El pez de pinchos del mundo 2: seis dibujos
+F 0x5100 8
+D 0x51C0 0x52C0 spr_tortuga La tortuga: dos cuadros de dos dibujos a cada lado
+F 0x51C0 8
+D 0x52C0 0x53C0 spr_fantasma El fantasma de las salas 0x13 y 0x17: dos cuadros de cuatro dibujos
+F 0x52C0 8
+D 0x53C0 0x5640 spr_volador_izq El caracol con alas volando a la izquierda: cinco cuadros de cuatro dibujos
+F 0x53C0 8
+D 0x5640 0x58C0 spr_volador_der El caracol con alas volando a la derecha: cinco cuadros de cuatro dibujos
+F 0x5640 8
+D 0x58C0 0x5CC0 spr_pez El pez grande del mundo 2: ocho cuadros de cuatro dibujos, cuatro a cada lado
+F 0x58C0 8
+D 0x5CC0 0x5E40 spr_sin_sala_1 Un bicho peludo de 32x32, tres cuadros. Ninguna de las listas de dibujos de las 30 salas lo pide
+F 0x5CC0 8
+D 0x5E40 0x5EC0 spr_chispas Las chispas de las salas 0x0E y 0x11: cuatro cuadros
+F 0x5E40 8
+D 0x5EC0 0x5FC0 spr_sin_sala_2 Dos cuadros mas del mismo bicho, hacia el otro lado. Tampoco lo pide ninguna sala
+F 0x5EC0 8
+D 0x5FC0 0x60C0 spr_pulpo El pulpo de las salas 0x0D y 0x14: dos cuadros de cuatro dibujos
+F 0x5FC0 8
+D 0x60C0 0x6100 relleno_1 Relleno 00 FF
+D 0x6100 0x6132 bombilla La bombilla de la sala 1, "el fuego que no quema": 2 x 3 casillas; salas 01 1E
+F 0x6100 2,8
+D 0x6132 0x6164 telefono El telefono de la sala 0x15, "la voz de otro mundo": 3 x 2 casillas; salas 15 1E
+F 0x6132 2,8
+D 0x6164 0x61AE television El televisor de la sala 8, "el espejo de la sabiduria": 3 x 3 casillas; salas 08 1E
+F 0x6164 2,8
+D 0x61AE 0x61F0 lata La lata de la sala 0x0E, "el elixir de la vida": 2 x 4 casillas; salas 0E 1E
+F 0x61AE 2,8
+D 0x61F0 0x620A valla_1 Valla, arriba: 3 x 1 casillas; salas 0E 12
+F 0x61F0 2,8
+D 0x620A 0x6224 valla_2 Valla, medio: 3 x 1 casillas; salas 0E 12
+F 0x620A 2,8
+D 0x6224 0x623E valla_3 Valla, abajo; tambien repisa: 3 x 1 casillas; salas 0E 12 15 1E
+F 0x6224 2,8
+D 0x623E 0x6258 hoguera_base La base de la hoguera: 3 x 1 casillas; salas 0E
+F 0x623E 2,8
+D 0x6258 0x627A suelo Suelo de tierra: 4 x 1 casillas; salas 01 02 03 04 05 06 0A 0B 0C 0D 0E 0F 10 11 12
+F 0x6258 2,8
+D 0x627A 0x6284 suelo_pico Remate del suelo: 1 x 1 casillas; salas 10
+F 0x627A 2,8
+D 0x6284 0x62E6 dib_6284 Trozo de decorado: 3 x 4 casillas; salas 02 04 05 0D 0E 10 12
+F 0x6284 2,8
+D 0x62E6 0x6348 dib_62E6 Trozo de decorado: 4 x 3 casillas; salas 02 03 04 05 08 09 0D 0E 0F 10 12
+F 0x62E6 2,8
+D 0x6348 0x635A dib_6348 Trozo de decorado: 2 x 1 casillas; salas 01 02 03 04 05 07 09 0B 0C 0D 0E 0F 10 12
+F 0x6348 2,8
+D 0x635A 0x63BC dib_635A Trozo de decorado: 4 x 3 casillas; salas 02 03 04 05 09 0D 0E 0F 10 12
+F 0x635A 2,8
+D 0x63BC 0x641E dib_63BC Trozo de decorado: 4 x 3 casillas; salas 02 03 04 05 0D 0E 0F 10
+F 0x63BC 2,8
+D 0x641E 0x6440 dib_641E Trozo de decorado: 2 x 2 casillas; salas 02 04 05 09 10 12
+F 0x641E 2,8
+D 0x6440 0x644A dib_6440 Trozo de decorado: 1 x 1 casillas; salas 02 04 05 09 0A 0C 0E 10 12
+F 0x6440 2,8
+D 0x644A 0x6454 dib_644A Trozo de decorado: 1 x 1 casillas; salas 02 12
+F 0x644A 2,8
+D 0x6454 0x6466 dib_6454 Trozo de decorado: 2 x 1 casillas; salas 02 04 0D 0E 0F 10 12
+F 0x6454 2,8
+D 0x6466 0x6488 dib_6466 Trozo de decorado: 2 x 2 casillas; salas 04 05
+F 0x6466 2,8
+D 0x6488 0x64EA columna_roca_1 Columna de roca: 3 x 4 casillas; salas 08 09 0B 0D 12
+F 0x6488 2,8
+D 0x64EA 0x652C dib_64EA Trozo de decorado: 2 x 4 casillas; salas 0D
+F 0x64EA 2,8
+D 0x652C 0x65AE roca_alta Pared de roca: 2 x 8 casillas; salas 09 0C 0D
+F 0x652C 2,8
+D 0x65AE 0x65C8 dib_65AE Trozo de decorado: 1 x 3 casillas; salas 02 04 08 09 0C 0D 0E 10 12
+F 0x65AE 2,8
+D 0x65C8 0x65E2 dib_65C8 Trozo de decorado: 1 x 3 casillas; salas 02 08 09 0C 0D 0E 10
+F 0x65C8 2,8
+D 0x65E2 0x65F4 dib_65E2 Trozo de decorado: 1 x 2 casillas; salas 02 09 0C 0D 0E 10 12
+F 0x65E2 2,8
+D 0x65F4 0x660E dib_65F4 Trozo de decorado: 1 x 3 casillas; salas 01 02 04 09 0C 0D 0E 12
+F 0x65F4 2,8
+D 0x660E 0x6650 dib_660E Trozo de decorado: 2 x 4 casillas; salas 0A 0C
+F 0x660E 2,8
+D 0x6650 0x66B2 dib_6650 Trozo de decorado: 3 x 4 casillas; salas 01 04 07 09 0A 0C 0E 10
+F 0x6650 2,8
+D 0x66B2 0x66CC dib_66B2 Trozo de decorado: 1 x 3 casillas; salas 04 05 07 09 0A 0C 0E 12
+F 0x66B2 2,8
+D 0x66CC 0x66E6 dib_66CC Trozo de decorado: 1 x 3 casillas; salas 04 05 07 09 0A 0C 0E 12
+F 0x66CC 2,8
+D 0x66E6 0x66F8 dib_66E6 Trozo de decorado: 1 x 2 casillas; salas 04 05 07 09 0A 0C 0E 12
+F 0x66E6 2,8
+D 0x66F8 0x6712 dib_66F8 Trozo de decorado: 1 x 3 casillas; salas 07 09 10 12
+F 0x66F8 2,8
+D 0x6712 0x6724 capitel Capitel de columna: 2 x 1 casillas; salas 14 15 17 18 19 1A 1B 1C 1D
+F 0x6712 2,8
+D 0x6724 0x6736 columna Fuste de columna: 2 x 1 casillas; salas 14 19 1A 1C 1D
+F 0x6724 2,8
+D 0x6736 0x6748 dib_6736 Trozo de decorado: 2 x 1 casillas; salas 14 19 1A 1B 1C 1D
+F 0x6736 2,8
+D 0x6748 0x675A dib_6748 Trozo de decorado: 2 x 1 casillas; salas 14 19 1A 1B 1C 1D
+F 0x6748 2,8
+D 0x675A 0x677C dib_675A Trozo de decorado: 4 x 1 casillas; salas 14 19 1A 1B 1C 1D
+F 0x675A 2,8
+D 0x677C 0x679E dib_677C Trozo de decorado: 4 x 1 casillas; salas 13 14 15 16 17 18 19 1A 1B 1C 1D
+F 0x677C 2,8
+D 0x679E 0x67B0 dib_679E Trozo de decorado: 2 x 1 casillas; salas 13 14 15 17 18 19 1A 1B 1C 1D
+F 0x679E 2,8
+D 0x67B0 0x67E2 armadura_1 Armadura, mitad izquierda: 1 x 6 casillas; salas 13 15 17 18 19
+F 0x67B0 2,8
+D 0x67E2 0x6814 armadura_2 Armadura, mitad derecha: 1 x 6 casillas; salas 13 15 17 18 19
+F 0x67E2 2,8
+D 0x6814 0x6856 silla Silla: 2 x 4 casillas; salas 13 15 16 17 1D
+F 0x6814 2,8
+D 0x6856 0x6898 mesa Mesa: 4 x 2 casillas; salas 13 15 16 17 19 1D
+F 0x6856 2,8
+D 0x6898 0x68AA cadena Cadena: 2 x 1 casillas; salas 17 18 1D 1E
+F 0x6898 2,8
+D 0x68AA 0x68EC lampara Lampara de brazos: 4 x 2 casillas; salas 15 17 18 1D 1E
+F 0x68AA 2,8
+D 0x68EC 0x690E dib_68EC Trozo de decorado: 4 x 1 casillas; salas 17 18
+F 0x68EC 2,8
+D 0x690E 0x6920 dib_690E Dibujo de 2 x 1 casillas que no pide ninguna sala
+F 0x690E 2,8
+D 0x6920 0x692A dib_6920 Trozo de decorado: 1 x 1 casillas; salas 15
+F 0x6920 2,8
+D 0x692A 0x694C dib_692A Trozo de decorado: 4 x 1 casillas; salas 13 15 16 1A
+F 0x692A 2,8
+D 0x694C 0x696E escalera_poste Poste de la escalera; tambien trofeo: 1 x 4 casillas; salas 1A 1E
+F 0x694C 2,8
+D 0x696E 0x6990 muro Muro de piedra: 1 x 4 casillas; salas 13 14 15 18 19 1A
+F 0x696E 2,8
+D 0x6990 0x69B2 muro_2 Muro de piedra, en medio: 1 x 4 casillas; salas 13 14 15
+F 0x6990 2,8
+D 0x69B2 0x69BC dib_69B2 Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x69B2 2,8
+D 0x69BC 0x69CE dib_69BC Trozo de decorado: 2 x 1 casillas; salas 13 14 15 19
+F 0x69BC 2,8
+D 0x69CE 0x69F0 escudo Rueda de colores: 2 x 2 casillas; salas 19
+F 0x69CE 2,8
+D 0x69F0 0x6A02 dib_69F0 Trozo de decorado: 2 x 1 casillas; salas 19 1A 1B
+F 0x69F0 2,8
+D 0x6A02 0x6A24 dib_6A02 Trozo de decorado: 4 x 1 casillas; salas 13 16
+F 0x6A02 2,8
+D 0x6A24 0x6A36 dib_6A24 Dibujo de 2 x 1 casillas que no pide ninguna sala
+F 0x6A24 2,8
+D 0x6A36 0x6A48 pilar Fuste de pilar: 2 x 1 casillas; salas 13 16 17 18
+F 0x6A36 2,8
+D 0x6A48 0x6A6A pilar_capitel Capitel de pilar: 4 x 1 casillas; salas 0E 13 16 17 18
+F 0x6A48 2,8
+D 0x6A6A 0x6A74 azulejo Azulejo de la habitacion: 1 x 1 casillas; salas 1A 1E
+F 0x6A6A 2,8
+D 0x6A74 0x6A96 casillas_vacias Dos por dos casillas vacias, para dar solo color: 2 x 2 casillas; salas 03 06 0F 10 11 1B
+F 0x6A74 2,8
+D 0x6A96 0x6AB8 pilar_base Base de pilar: 4 x 1 casillas; salas 13 16 17 18
+F 0x6A96 2,8
+D 0x6AB8 0x6AFA vidriera_1 Vidriera, mitad izquierda: 2 x 4 casillas; salas 1A 1C
+F 0x6AB8 2,8
+D 0x6AFA 0x6B3C vidriera_2 Vidriera, mitad derecha: 2 x 4 casillas; salas 1A 1C
+F 0x6AFA 2,8
+D 0x6B3C 0x6B4E vidriera_3 Vidriera, pie izquierdo: 2 x 1 casillas; salas 1A 1C
+F 0x6B3C 2,8
+D 0x6B4E 0x6B60 vidriera_4 Vidriera, pie derecho: 2 x 1 casillas; salas 1A 1C
+F 0x6B4E 2,8
+D 0x6B60 0x6BB2 ventana Ventana: 2 x 5 casillas; salas 13 16 19
+F 0x6B60 2,8
+D 0x6BB2 0x6BB8 relleno_6BB2 Relleno
+D 0x6BB8 0x6BCA dib_6BB8 Trozo de decorado: 2 x 1 casillas; salas 1C 1D
+F 0x6BB8 2,8
+D 0x6BCA 0x6BDC dib_6BCA Trozo de decorado: 2 x 1 casillas; salas 1C 1D
+F 0x6BCA 2,8
+D 0x6BDC 0x6BE6 dib_6BDC Trozo de decorado: 1 x 1 casillas; salas 01
+F 0x6BDC 2,8
+D 0x6BE6 0x6BF0 dib_6BE6 Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x6BE6 2,8
+D 0x6BF0 0x6BFA dib_6BF0 Trozo de decorado: 1 x 1 casillas; salas 01
+F 0x6BF0 2,8
+D 0x6BFA 0x6C0C dib_6BFA Trozo de decorado: 2 x 1 casillas; salas 01 05 06 1F
+F 0x6BFA 2,8
+D 0x6C0C 0x6C4E dib_6C0C Trozo de decorado: 4 x 2 casillas; salas 01 05 06 1F
+F 0x6C0C 2,8
+D 0x6C4E 0x6C70 dib_6C4E Trozo de decorado: 2 x 2 casillas; salas 01 06 1F
+F 0x6C4E 2,8
+D 0x6C70 0x6CB2 dib_6C70 Trozo de decorado: 4 x 2 casillas; salas 01 06 1F
+F 0x6C70 2,8
+D 0x6CB2 0x6CC4 dib_6CB2 Trozo de decorado: 2 x 1 casillas; salas 01 05 06 1F
+F 0x6CB2 2,8
+D 0x6CC4 0x6CE6 hierba Hierba: 4 x 1 casillas; salas 01 02 04 05 11
+F 0x6CC4 2,8
+D 0x6CE6 0x6D48 juncos Juncos: 3 x 4 casillas; salas 04
+F 0x6CE6 2,8
+D 0x6D48 0x6D52 dib_6D48 Trozo de decorado: 1 x 1 casillas; salas 01 05 08 0D
+F 0x6D48 2,8
+D 0x6D52 0x6D5C dib_6D52 Trozo de decorado: 1 x 1 casillas; salas 01 04 05 1F
+F 0x6D52 2,8
+D 0x6D5C 0x6D66 dib_6D5C Trozo de decorado: 1 x 1 casillas; salas 02
+F 0x6D5C 2,8
+D 0x6D66 0x6DE0 arbol_1 Arbol, copa: 5 x 3 casillas; salas 01
+F 0x6D66 2,8
+D 0x6DE0 0x6E02 dib_6DE0 Trozo de decorado: 2 x 2 casillas; salas 01 02 04 05 0C 0D 11
+F 0x6DE0 2,8
+D 0x6E02 0x6E14 piedras Piedras: 2 x 1 casillas; salas 02 04 05 07 0B 10
+F 0x6E02 2,8
+D 0x6E14 0x6E5E arbol_2 Arbol, tronco: 3 x 3 casillas; salas 01
+F 0x6E14 2,8
+D 0x6E5E 0x6EA0 arbol_3 Arbol, raices: 4 x 2 casillas; salas 01
+F 0x6E5E 2,8
+D 0x6EA0 0x6EB2 dib_6EA0 Trozo de decorado: 1 x 2 casillas; salas 01
+F 0x6EA0 2,8
+D 0x6EB2 0x6EC0 relleno_6EB2 Relleno 00 FF
+D 0x6EC0 0x6F62 planta_azul Planta grande: 5 x 4 casillas; salas 02 10
+F 0x6EC0 2,8
+D 0x6F62 0x6F74 dib_6F62 Trozo de decorado: 2 x 1 casillas; salas 02 05 10
+F 0x6F62 2,8
+D 0x6F74 0x6F86 dib_6F74 Trozo de decorado: 2 x 1 casillas; salas 02 10
+F 0x6F74 2,8
+D 0x6F86 0x6F90 dib_6F86 Trozo de decorado: 1 x 1 casillas; salas 01
+F 0x6F86 2,8
+D 0x6F90 0x6F9A dib_6F90 Trozo de decorado: 1 x 1 casillas; salas 01
+F 0x6F90 2,8
+D 0x6F9A 0x6FBC dib_6F9A Trozo de decorado: 4 x 1 casillas; salas 07 08 09 0A 0B 10 11 12
+F 0x6F9A 2,8
+D 0x6FBC 0x6FEE coral_1 Alga alta: 2 x 3 casillas; salas 05 07 08 09 0A 0B 0C 0E
+F 0x6FBC 2,8
+D 0x6FEE 0x7010 coral_2 Alga: 2 x 2 casillas; salas 04 05 07 08 09 0A 0B 0C 0E 11
+F 0x6FEE 2,8
+D 0x7010 0x7032 dib_7010 Dibujo de 4 x 1 casillas que no pide ninguna sala
+F 0x7010 2,8
+D 0x7032 0x703C dib_7032 Trozo de decorado: 1 x 1 casillas; salas 04 05 0D 0E 10 12
+F 0x7032 2,8
+D 0x703C 0x7046 dib_703C Trozo de decorado: 1 x 1 casillas; salas 01 04 0E 10 12
+F 0x703C 2,8
+D 0x7046 0x7050 dib_7046 Trozo de decorado: 1 x 1 casillas; salas 01 07 08 09 0A 0C 0E 10 12
+F 0x7046 2,8
+D 0x7050 0x705A dib_7050 Trozo de decorado: 1 x 1 casillas; salas 02 04 05 07 08 09 0A 0B 0D 0E 10 12
+F 0x7050 2,8
+D 0x705A 0x7064 dib_705A Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x705A 2,8
+D 0x7064 0x7086 candil Candil de pared: 2 x 2 casillas; salas 14 15 16 1A 1C
+F 0x7064 2,8
+D 0x7086 0x7090 dib_7086 Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x7086 2,8
+D 0x7090 0x70B2 velas_a Velas, cuadro 1: 4 x 1 casillas; salas 15 17 18 1D
+F 0x7090 2,8
+D 0x70B2 0x70D4 velas_b Velas, cuadro 2: 4 x 1 casillas; salas 15 17 18 1D
+F 0x70B2 2,8
+D 0x70D4 0x7176 planta_carnivora_a Planta de bocas, cuadro 1: 5 x 4 casillas; salas 04 0D
+F 0x70D4 2,8
+D 0x7176 0x7218 planta_carnivora_b Planta de bocas, cuadro 2: 5 x 4 casillas; salas 04 0D
+F 0x7176 2,8
+D 0x7218 0x725A anemona_a Anemona, cuadro 1: 4 x 2 casillas; salas 07
+F 0x7218 2,8
+D 0x725A 0x729C anemona_b Anemona, cuadro 2: 4 x 2 casillas; salas 07
+F 0x725A 2,8
+D 0x729C 0x735E dragon_cerrado Cabeza del dragon con la boca cerrada: 4 x 6 casillas; salas 12
+F 0x729C 2,8
+D 0x735E 0x7420 dragon_abierto Cabeza del dragon con la boca abierta; en la sala 0x1E cuelga de la pared: 4 x 6 casillas; salas 12 1E
+F 0x735E 2,8
+D 0x7420 0x7452 fuego_a Fuego, cuadro 1: 3 x 2 casillas; salas 0E 12
+F 0x7420 2,8
+D 0x7452 0x7484 fuego_b Fuego, cuadro 2: 3 x 2 casillas; salas 0E 12
+F 0x7452 2,8
+D 0x7484 0x74FE rey El rey de la sala 0x1D: 3 x 5 casillas; salas 1D
+F 0x7484 2,8
+D 0x74FE 0x7688 dragon_cuerpo El cuerpo del dragon: 7 x 7 casillas; salas 12
+F 0x74FE 2,8
+D 0x7688 0x76D2 caldero El caldero de Merlin: 3 x 3 casillas; salas 02
+F 0x7688 2,8
+D 0x76D2 0x774C merlin El mago de la sala 2: 3 x 5 casillas; salas 02
+F 0x76D2 2,8
+D 0x774C 0x780E neptuno El del tridente de la sala 0x0A: 4 x 6 casillas; salas 0A
+F 0x774C 2,8
+D 0x780E 0x7830 suelo_mar Suelo del fondo del mar: 4 x 1 casillas; salas 07 08 09 0A 0B 11
+F 0x780E 2,8
+D 0x7830 0x783A dib_7830 Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x7830 2,8
+D 0x783A 0x784C altar Baldosa rayada de los altares: 2 x 1 casillas; salas 02 0A 12 1D 1E
+F 0x783A 2,8
+D 0x784C 0x7856 dib_784C Trozo de decorado: 1 x 1 casillas; salas 18 1A
+F 0x784C 2,8
+D 0x7856 0x7878 barandilla Barandilla de la escalera: 1 x 4 casillas; salas 18 1A
+F 0x7856 2,8
+D 0x7878 0x7882 dib_7878 Trozo de decorado: 1 x 1 casillas; salas 18 1A
+F 0x7878 2,8
+D 0x7882 0x788C casilla_llena Una casilla llena: agua: 1 x 1 casillas; salas 04 10 13 14 15
+F 0x7882 2,8
+D 0x788C 0x78AE casillas_llenas Dos por dos casillas llenas: 2 x 2 casillas; salas 18 1A
+F 0x788C 2,8
+D 0x78AE 0x78C8 cama_1 La cama de la sala 0x1E: el gorro: 3 x 1 casillas; salas 1E
+F 0x78AE 2,8
+D 0x78C8 0x78EA cama_2 La cama: la cara dormida: 4 x 1 casillas; salas 1E
+F 0x78C8 2,8
+D 0x78EA 0x78F4 ojos_abiertos Una casilla que final_telefono pone en la cara cuando deja de sonar: los ojos abiertos: 1 x 1 casillas; salas 1E
+F 0x78EA 2,8
+D 0x78F4 0x78F5 relleno_78F4 Relleno
+D 0x78F5 0x7907 llama_a Llama de candil, cuadro 1: 2 x 1 casillas; salas 16 1A 1C
+F 0x78F5 2,8
+D 0x7907 0x7919 llama_b Llama de candil, cuadro 2: 2 x 1 casillas; salas 16 1A 1C
+F 0x7907 2,8
+D 0x7919 0x7933 burbujas_a Burbujas del caldero, cuadro 1: 3 x 1 casillas; salas 02
+F 0x7919 2,8
+D 0x7933 0x794D burbujas_b Burbujas del caldero, cuadro 2: 3 x 1 casillas; salas 02
+F 0x7933 2,8
+D 0x794D 0x7967 burbujas_c Burbujas del caldero, cuadro 3: 3 x 1 casillas; salas 02
+F 0x794D 2,8
+D 0x7967 0x7981 burbujas_d Burbujas del caldero, cuadro 4: 3 x 1 casillas; salas 02
+F 0x7967 2,8
+D 0x7981 0x798B dib_7981 Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x7981 2,8
+D 0x798B 0x7995 dib_798B Dibujo de 1 x 1 casillas que no pide ninguna sala
+F 0x798B 2,8
+D 0x7995 0x79AF burbujas_mar_a Burbujas de la sala 0x0A, cuadro 1: 1 x 3 casillas; salas 0A
+F 0x7995 2,8
+D 0x79AF 0x79C9 burbujas_mar_b Burbujas de la sala 0x0A, cuadro 2: 1 x 3 casillas; salas 0A
+F 0x79AF 2,8
+D 0x79C9 0x79E3 burbujas_mar_c Burbujas de la sala 0x0A, cuadro 3: 1 x 3 casillas; salas 0A
+F 0x79C9 2,8
+D 0x79E3 0x79FD burbujas_mar_d Burbujas de la sala 0x0A, cuadro 4: 1 x 3 casillas; salas 0A
+F 0x79E3 2,8
+D 0x79FD 0x7ABF col_neptuno No son formas: los colores del dibujo 0x774C: 4 x 6 casillas; salas 0A
+F 0x79FD 2,8
+D 0x7ABF 0x7B39 col_merlin Los colores del dibujo 0x76D2: 3 x 5 casillas; salas 02
+F 0x7ABF 2,8
+D 0x7B39 0x7BDB col_planta Los colores del dibujo 0x70D4: 5 x 4 casillas; salas 04 0D
+F 0x7B39 2,8
+D 0x7BDB 0x7C55 col_rey Los colores del dibujo 0x7484: 3 x 5 casillas; salas 1D
+F 0x7BDB 2,8
+D 0x7C55 0x7CB7 col_juncos Los colores del dibujo 0x6CE6: 3 x 4 casillas; salas 04
+F 0x7C55 2,8
+D 0x7CB7 0x7CE9 col_fuego Los colores del dibujo 0x7420: 3 x 2 casillas; salas 12
+F 0x7CB7 2,8
+D 0x7CE9 0x7D2B col_vidriera_1 Los colores del dibujo 0x6AB8: 2 x 4 casillas; salas 1A 1C
+F 0x7CE9 2,8
+D 0x7D2B 0x7D6D col_vidriera_2 Los colores del dibujo 0x6AFA: 2 x 4 casillas; salas 1A 1C
+F 0x7D2B 2,8
+D 0x7D6D 0x7D7F col_vidriera_3 Los colores del dibujo 0x6B3C: 2 x 1 casillas; salas 1A 1C
+F 0x7D6D 2,8
+D 0x7D7F 0x7D91 col_vidriera_4 Los colores del dibujo 0x6B4E: 2 x 1 casillas; salas 1A 1C
+F 0x7D7F 2,8
+D 0x7D91 0x7DB3 col_escudo Los colores del dibujo 0x69CE: 2 x 2 casillas; salas 19
+F 0x7D91 2,8
+D 0x7DB3 0x7E00 zona_salidas No son datos: aqui copia carga_salidas (0xC07F) las salidas y la animacion de la sala, y lleva la cuenta de la animacion. Lo que trae la cinta es de la sala 0x0D
+D 0x8358 0x8360 relleno_8358 Ocho ceros
+D 0x7E00 0x7F30 sala_01 Sala 0x01: 35 bloques con forma, los 35 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 4 trozos de dibujos y la lista de enemigos
+F 0x7E00 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,4,3
+D 0x8360 0x8370 atr_01 Atributos de sprite de la sala 0x01: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8360 4
+D 0x7F30 0x805C sala_02 Sala 0x02: 35 bloques con forma, los 33 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x7F30 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8370 0x8380 atr_02 Atributos de sprite de la sala 0x02: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8370 4
+D 0x805C 0x80AC sala_03 Sala 0x03: 8 bloques con forma, los 8 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x805C 2,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x8380 0x8390 atr_03 Atributos de sprite de la sala 0x03: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8380 4
+D 0x80AC 0x81E0 sala_04 Sala 0x04: 36 bloques con forma, los 31 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x80AC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8390 0x83A0 atr_04 Atributos de sprite de la sala 0x04: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8390 4
+D 0x81E0 0x82FC sala_05 Sala 0x05: 33 bloques con forma, los 33 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x81E0 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x83A0 0x83B0 atr_05 Atributos de sprite de la sala 0x05: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83A0 4
+D 0x82FC 0x8358 sala_06 Sala 0x06: 9 bloques con forma, los 9 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x82FC 2,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x83B0 0x83C0 atr_06 Atributos de sprite de la sala 0x06: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83B0 4
+D 0x8A70 0x8B1C sala_07 Sala 0x07: 19 bloques con forma, los 19 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8A70 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x83C0 0x83D0 atr_07 Atributos de sprite de la sala 0x07: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83C0 4
+D 0x8B1C 0x8BBC sala_08 Sala 0x08: 18 bloques con forma, los 18 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x8B1C 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x83D0 0x83E0 atr_08 Atributos de sprite de la sala 0x08: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83D0 4
+D 0x8BBC 0x8CB0 sala_09 Sala 0x09: 28 bloques con forma, los 28 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8BBC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x83E0 0x83F0 atr_09 Atributos de sprite de la sala 0x09: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83E0 4
+D 0x8CB0 0x8D60 sala_0A Sala 0x0A: 20 bloques con forma, los 18 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x8CB0 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x83F0 0x8400 atr_0A Atributos de sprite de la sala 0x0A: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x83F0 4
+D 0x8D60 0x8DFC sala_0B Sala 0x0B: 17 bloques con forma, los 17 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8D60 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8400 0x8410 atr_0B Atributos de sprite de la sala 0x0B: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8400 4
+D 0x8DFC 0x8EC0 sala_0C Sala 0x0C: 22 bloques con forma, los 22 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8DFC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8410 0x8420 atr_0C Atributos de sprite de la sala 0x0C: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8410 4
+D 0x8EC0 0x8F9C sala_0D Sala 0x0D: 25 bloques con forma, los 23 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8EC0 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8420 0x8430 atr_0D Atributos de sprite de la sala 0x0D: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8420 4
+D 0x8F9C 0x90F0 sala_0E Sala 0x0E: 40 bloques con forma, los 40 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x8F9C 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8430 0x8440 atr_0E Atributos de sprite de la sala 0x0E: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8430 4
+D 0x90F0 0x9144 sala_0F Sala 0x0F: 8 bloques con forma, los 8 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x90F0 2,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8440 0x8450 atr_0F Atributos de sprite de la sala 0x0F: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8440 4
+D 0x9144 0x9288 sala_10 Sala 0x10: 38 bloques con forma, los 38 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9144 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8450 0x8460 atr_10 Atributos de sprite de la sala 0x10: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8450 4
+D 0x9288 0x92DC sala_11 Sala 0x11: 8 bloques con forma, los 8 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9288 2,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8460 0x8470 atr_11 Atributos de sprite de la sala 0x11: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8460 4
+D 0x92DC 0x9424 sala_12 Sala 0x12: 39 bloques con forma, los 38 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x92DC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x8470 0x8480 atr_12 Atributos de sprite de la sala 0x12: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8470 4
+D 0x9424 0x94D8 sala_13 Sala 0x13: 20 bloques con forma, los 20 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9424 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8480 0x8490 atr_13 Atributos de sprite de la sala 0x13: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8480 4
+D 0x94D8 0x95C0 sala_14 Sala 0x14: 27 bloques con forma, los 27 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x94D8 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x8490 0x84A0 atr_14 Atributos de sprite de la sala 0x14: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8490 4
+D 0x95C0 0x96BC sala_15 Sala 0x15: 29 bloques con forma, los 29 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x95C0 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x84A0 0x84B0 atr_15 Atributos de sprite de la sala 0x15: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84A0 4
+D 0x96BC 0x9750 sala_16 Sala 0x16: 16 bloques con forma, los 16 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x96BC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x84B0 0x84C0 atr_16 Atributos de sprite de la sala 0x16: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84B0 4
+D 0x9750 0x9824 sala_17 Sala 0x17: 24 bloques con forma, los 24 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9750 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x84C0 0x84D0 atr_17 Atributos de sprite de la sala 0x17: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84C0 4
+D 0x9824 0x9908 sala_18 Sala 0x18: 26 bloques con forma, los 26 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9824 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x84D0 0x84E0 atr_18 Atributos de sprite de la sala 0x18: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84D0 4
+D 0x9908 0x99C8 sala_19 Sala 0x19: 22 bloques con forma, los 20 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x9908 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x84E0 0x84F0 atr_19 Atributos de sprite de la sala 0x19: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84E0 4
+D 0x99C8 0x9AD4 sala_1A Sala 0x1A: 31 bloques con forma, los 23 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x99C8 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x84F0 0x8500 atr_1A Atributos de sprite de la sala 0x1A: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x84F0 4
+D 0x9AD4 0x9B30 sala_1B Sala 0x1B: 9 bloques con forma, los 9 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 3 trozos de dibujos y la lista de enemigos
+F 0x9AD4 2,8,8,8,8,8,8,8,8,8,2,1,4,4,4,3
+D 0x8500 0x8510 atr_1B Atributos de sprite de la sala 0x1B: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8500 4
+D 0x9B30 0x9C30 sala_1C Sala 0x1C: 30 bloques con forma, los 18 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 2 trozos de dibujos y la lista de enemigos
+F 0x9B30 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,4,3
+D 0x8510 0x8520 atr_1C Atributos de sprite de la sala 0x1C: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8510 4
+D 0x9C30 0x9CFC sala_1D Sala 0x1D: 24 bloques con forma, los 22 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 1 trozos de dibujos y la lista de enemigos
+F 0x9C30 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,3
+D 0x8520 0x8530 atr_1D Atributos de sprite de la sala 0x1D: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8520 4
+D 0x9CFC 0x9D98 sala_1E Sala 0x1E: 18 bloques con forma, los 18 primeros con color; ocho bytes por bloque (dibujo, VRAM, paso, veces, color); detras, atributos de sprite, 1 trozos de dibujos y la lista de enemigos
+F 0x9CFC 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,2,1,4,3
+D 0x8530 0x8540 atr_1E Atributos de sprite de la sala 0x1E: el personaje y los tres enemigos (y, x, dibujo, color)
+F 0x8530 4
+D 0x9D98 0x9E1A sala_1F El marco de los mensajes (sala 31): 16 bloques
+F 0x9D98 2,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+D 0x8540 0x866C salidas Diez bytes por sala, 30 salas: izquierda, derecha, arriba, abajo, si el volador cambia de dibujos, paginas de VRAM de la hierba y del suelo que corren, dibujos animados y direccion de su ficha
+F 0x8540 10
+D 0x866C 0x8670 relleno_866C Cuatro ceros
+D 0x8670 0x867E anima_02 Fondo animado de la sala 0x02: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x8670 2,w3,16
+D 0x867E 0x8686 anima_04 Fondo animado de la sala 0x04: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x867E 2,w3,16
+D 0x8686 0x868E anima_07 Fondo animado de la sala 0x07: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x8686 2,w3,16
+D 0x868E 0x869C anima_0A Fondo animado de la sala 0x0A: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x868E 2,w3,16
+D 0x869C 0x86A4 anima_0D Fondo animado de la sala 0x0D: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x869C 2,w3,16
+D 0x86A4 0x86AC anima_0E Fondo animado de la sala 0x0E: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86A4 2,w3,16
+D 0x86AC 0x86B4 anima_12 Fondo animado de la sala 0x12: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86AC 2,w3,16
+D 0x86B4 0x86BC anima_15 Fondo animado de la sala 0x15: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86B4 2,w3,16
+D 0x86BC 0x86C4 anima_16 Fondo animado de la sala 0x16: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86BC 2,w3,16
+D 0x86C4 0x86CC anima_17 Fondo animado de la sala 0x17: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86C4 2,w3,16
+D 0x86CC 0x86D4 anima_18 Fondo animado de la sala 0x18: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86CC 2,w3,16
+D 0x86D4 0x86DC anima_1A Fondo animado de la sala 0x1A: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86D4 2,w3,16
+D 0x86DC 0x86EE anima_1C Fondo animado de la sala 0x1C: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86DC 2,w3,16
+D 0x86EE 0x86FF anima_1D Fondo animado de la sala 0x1D: cuantos, cuadros, donde y direcciones de los cuadros
+F 0x86EE 2,w3,16
+D 0x86FF 0x8720 resto_86FF Treinta y tres bytes que no apunta nadie: parecen fichas de salidas de una version anterior
+F 0x86FF 10
+D 0x8720 0x874A enemigos_01 Enemigos de la sala 0x01: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8720 1,13
+D 0x874A 0x8767 enemigos_02 Enemigos de la sala 0x02: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x874A 1,13
+D 0x8767 0x8782 enemigos_03 Enemigos de la sala 0x03: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8767 1,13
+D 0x8782 0x8790 enemigos_04 Enemigos de la sala 0x04: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8782 1,13
+D 0x8790 0x87BA enemigos_05 Enemigos de la sala 0x05: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8790 1,13
+D 0x87BA 0x87D5 enemigos_06 Enemigos de la sala 0x06: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x87BA 1,13
+D 0x87D5 0x87F0 enemigos_07 Enemigos de la sala 0x07: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x87D5 1,13
+D 0x87F0 0x8818 enemigos_08 Enemigos de la sala 0x08: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x87F0 1,13
+D 0x8818 0x8842 enemigos_09 Enemigos de la sala 0x09: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8818 1,13
+D 0x8842 0x885D enemigos_0A Enemigos de la sala 0x0A: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8842 1,13
+D 0x885D 0x8885 enemigos_0B Enemigos de la sala 0x0B: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x885D 1,13
+D 0x8885 0x88AD enemigos_0C Enemigos de la sala 0x0C: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8885 1,13
+D 0x88AD 0x88CA enemigos_0D Enemigos de la sala 0x0D: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x88AD 1,13
+D 0x88CA 0x88E7 enemigos_0E Enemigos de la sala 0x0E: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x88CA 1,13
+D 0x88E7 0x8904 enemigos_0F Enemigos de la sala 0x0F: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x88E7 1,13
+D 0x8904 0x8914 enemigos_10 Enemigos de la sala 0x10: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8904 1,13
+D 0x8914 0x892F enemigos_11 Enemigos de la sala 0x11: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8914 1,13
+D 0x892F 0x893F enemigos_12 Enemigos de la sala 0x12: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x892F 1,13
+D 0x893F 0x895C enemigos_13 Enemigos de la sala 0x13: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x893F 1,13
+D 0x895C 0x896A enemigos_14 Enemigos de la sala 0x14: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x895C 1,13
+D 0x896A 0x8987 enemigos_15 Enemigos de la sala 0x15: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x896A 1,13
+D 0x8987 0x89A4 enemigos_16 Enemigos de la sala 0x16: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8987 1,13
+D 0x89A4 0x89BF enemigos_17 Enemigos de la sala 0x17: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x89A4 1,13
+D 0x89BF 0x89DA enemigos_18 Enemigos de la sala 0x18: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x89BF 1,13
+D 0x89DA 0x89F5 enemigos_19 Enemigos de la sala 0x19: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x89DA 1,13
+D 0x89F5 0x8A10 enemigos_1A Enemigos de la sala 0x1A: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x89F5 1,13
+D 0x8A10 0x8A2D enemigos_1B Enemigos de la sala 0x1B: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada)
+F 0x8A10 1,13
+D 0x8A2D 0x8A3B enemigos_1C Enemigos de la sala 0x1C: cuantos y 13 bytes de cada uno (sentido, eje, pasadas, cuadro, dibujo, sprite, maximo, minimo, cuadros, dibujos del otro sentido, ritmo, sprites que ocupa y pasos por pasada); la comparten 0x1D y 0x1E
+F 0x8A2D 1,13
+D 0x8A3B 0x8A70 relleno_8A3B Relleno
+D 0x9E1A 0x9E21 relleno_9E1A Relleno

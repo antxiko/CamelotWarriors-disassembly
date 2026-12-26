@@ -1,0 +1,6 @@
+0x4100 0x9E21 # todo CAMEL1 son datos: dibujos, mapa y enemigos
+0x9E21 0xA000 # hueco entre los dos ficheros, no esta en la cinta
+0xA646 0xAA0E # registros del PSG, textos y letras
+0xABCF 0xB000 # restos y la musica
+0xB040 0xB07E # tabla de salas
+0xBFDB 0xC07F # tablas de los saltos

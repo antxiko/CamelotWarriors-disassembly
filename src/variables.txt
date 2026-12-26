@@ -1,0 +1,104 @@
+# direccion nombre | frase que se pone de comentario donde se usa
+0x4004 alto_pies | distancia de la y del caballero a sus pies: 0x31, o 0x30
+0x4005 ficha_fuego | objeto del mundo 1: 0 sin coger, 1 cogido, 2 usado
+0x4006 ficha_espejo | objeto del mundo 2: 0 sin coger, 1 cogido, 2 usado
+0x4007 ficha_elixir | objeto del mundo 3: 0 sin coger, 1 cogido, 2 usado
+0x4008 ficha_voz | objeto del mundo 4: 0 sin coger, 1 cogido, 2 usado
+0x400A musica_puesta | 1 = la musica ya esta sonando
+0x400B alto_cabeza | distancia de la y a la cabeza: 0x0A, o 3
+0x4020 paso_1 | el primer enemigo de paso va cruzando
+0x4021 paso_2 | el segundo enemigo de paso va cruzando
+0x4022 sin_sprites | 1 = la pantalla que se pinta es de texto
+0x7DB3 sala_izq | sala a la izquierda
+0x7DB4 sala_der | sala a la derecha
+0x7DB5 sala_arriba | sala de arriba
+0x7DB6 sala_abajo | sala de abajo
+0x7DB7 cambia_dibujos | 1 = el enemigo en diagonal cambia de dibujos al girar
+0x7DB8 suelo_hierba | pagina de la VRAM de la fila de hierba; 0 = el suelo no corre
+0x7DB9 suelo_tierra | pagina de la VRAM de las cuatro filas de suelo
+0x7DBA anima_cuantos | dibujos animados de la sala: 0, 1 o 2
+0x7DBB anima_cuadros | cuadros del primero: 2 o 4
+0x7DBC anima_donde | donde va en la VRAM el primero
+0x7DBE anima_dib_a | primer cuadro
+0x7DC0 anima_dib_b | segundo cuadro
+0x7DC2 anima_cual | cuadro puesto del primero
+0x7DC3 anima_cuenta | pasadas del primero
+0x7DC4 anima_dib_c | tercer cuadro, o el segundo del otro dibujo
+0x7DC6 anima_dib_d | cuarto cuadro, o el primero del otro dibujo
+0x7DC8 anima_donde_2 | donde va en la VRAM el segundo
+0x7DCA anima_cual_2 | cuadro puesto del segundo
+0x7DCB anima_cuenta_2 | pasadas del segundo
+0xAA00 mus_voz_a | por donde va la voz A
+0xAA02 mus_voz_b | por donde va la voz B
+0xAA04 mus_voz_c | por donde va la voz C
+0xAA06 mus_dura_a | lo que le queda a la nota de la voz A
+0xAA07 mus_dura_b | lo que le queda a la nota de la voz B
+0xAA08 mus_dura_c | lo que le queda a la nota de la voz C
+0xAA09 mus_vol_a | volumen de la voz A
+0xAA0A mus_vol_b | volumen de la voz B
+0xAA0B mus_vol_c | volumen de la voz C
+0xAA0C mus_baja | 1 = la tecla M va bajando el volumen
+0xAA0D mus_divisor | cuadros que faltan para la pasada de musica
+0xED80 estado_guardado | copia de las 25 variables al entrar en la sala
+0xEDBD psg_guardado | copia de los registros del PSG al entrar en la sala
+0xEE42 mando | 0 cursores, 1 joystick, 3 demostracion
+0xEE43 mira_izq | 1 = mira a la izquierda
+0xEE44 es_rana | 1 = es rana
+0xEE45 pers_x | x del personaje
+0xEE46 pers_y | y del personaje
+0xEE47 salto_tabla | por donde va la tabla del salto
+0xEE49 tiene_suelo | 1 = el suelo ya esta copiado en RAM
+0xEE4A tiene_hierba | 1 = la hierba ya esta copiada en RAM
+0xEE4B en_el_salto | 1 = ha despegado
+0xEE4C salto_queda | pasos que le quedan al salto
+0xEE4E prueba_hasta | ultimo punto que se mira
+0xEE4F saltando | 1 = salta
+0xEE50 cambia | 1 = ha salido de la sala
+0xEE51 pers_dibujo | postura del personaje
+0xEE52 anda_der | 1 = anda a la derecha
+0xEE53 anda_izq | 1 = anda a la izquierda
+0xEE54 tono_grave | 1 = bajando: el tono se hace grave
+0xEE55 cambia_mundo | 1 = un altar lo ha llevado a otro mundo
+0xEE56 cuenta_postura | pasadas con la misma postura
+0xEE57 cuenta_mando | pasadas desde que miro el mando
+0xEE58 salto_en_marcha | 1 = en pleno salto
+0xEE59 suelo_corrido | puntos que ha corrido el suelo
+0xEE5A cayendo | 1 = cae sin haber saltado
+0xEE5B cuenta_agachado | pasadas agachado antes o despues del salto
+0xEE5C sin_postura_caer | 1 = no cambia de postura al caer
+0xEE5D muerto | 1 = lo ha matado algo
+0xEE5E pared_izq | 1 = pared a la izquierda
+0xEE5F en_el_aire | 1 = no hay suelo bajo los pies
+0xEE60 vaiven | 1 = los cuadros del enemigo van hacia atras
+0xEE61 boton | 0xFF = boton apretado
+0xEE62 suelo_corre | 1 = corre el suelo, no el personaje
+0xEE63 espada | 0 guardada, 1 saliendo, 2 fuera, 3 volviendo
+0xEE64 espada_acierta | 1 = la espada toca al enemigo
+0xEE66 corre_ram | copia en RAM de lo que corre
+0xEE68 corre_vram | su sitio en la VRAM
+0xEE6A pared_der | 1 = pared a la derecha
+0xEE6C techo | 1 = techo encima
+0xEE6D color_pisado | color de la ultima casilla que se ha mirado
+0xEE6E color_lado | color de la ultima casilla que se ha mirado de lado
+0xEE76 corre_bytes | bytes que ocupa lo que corre
+0xEE78 corre_filas | filas que corren
+0xEE7C sala_nueva | 1 = entra en la sala por primera vez
+0xEE83 colisiones | 1 = lo matan los enemigos y las trampas
+0xEE84 vidas | vidas que quedan
+0xEE85 en_escalera | 1 = va por la escalera
+0xEE86 texto_donde | por donde va el texto en la VRAM
+0xEE88 texto_principio | donde empezo el renglon
+0xEE8A texto_color_1 | color de la mitad de arriba
+0xEE8B texto_color_2 | color de la mitad de abajo
+0xEE8C texto_letras | las letras del renglon
+0xEE8E espada_lado | hacia donde miraba al sacar la espada
+0xEE98 dragon_fase | 0 espera; 1 a 5, llamaradas
+0xEE99 dragon_cuenta | pasadas del dragon
+0xEE9A muro_vuelve | 1 = el muro va a la izquierda
+0xEE9B muro_donde | puntos que ha corrido el muro
+0xEE9D escalera_cuenta | pasos con la misma postura en la escalera
+0xEEC0 bloque_ancho | ancho del bloque, en bytes
+0xEEC1 bloque_filas | filas del bloque
+0xEEC2 num_sala | sala actual
+0xB524 burbuja_cuenta | pasadas de la burbuja
+0xB525 burbuja_sube | 1 = la burbuja va subiendo

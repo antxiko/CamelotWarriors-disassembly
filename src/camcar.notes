@@ -1,0 +1,86 @@
+# Lo monta tools/anota.py con src/camcar.mano y src/variables.txt: no tocar a mano
+B 0xC9DA ===== El cargador: pantalla de carga, RAM en la pagina 1, los dos ficheros del juego y la rueda carga - partida =====
+L 0xC9DA cargador aqui entra BLOAD"CAS:",R
+L 0xCA0D pinta_carga las formas de una vez y los colores repetidos ocho veces
+L 0xCA22 pinta_carga_color 
+L 0xCA39 busca_ram prueba RAM en 0x4000 en las ranuras primarias 1, 2 y 3
+L 0xCA61 carga_juego 
+L 0xCA6A rueda menu, partida y, al acabar, la pantalla de carga otra vez
+L 0xCA91 rueda_espera 
+L 0xCA97 carga_fichero un fichero BIN de la cinta, sin mirar el nombre
+L 0xCAA1 carga_bytes 
+L 0xCAAE carga_cabecera busca diez 0xD0 seguidos, la marca de los BIN
+L 0xCAB0 carga_marca 
+L 0xCAB5 carga_marca_bucle 
+L 0xCABF carga_nombre las lee y las tira
+L 0xCAC7 carga_direcciones principio, final y ejecucion
+L 0xCACC carga_palabra 
+L 0xCADF cinta_marca espera el tono de guia
+L 0xCAE7 cinta_byte un byte en A
+L 0xCAED cinta_mira_error 
+L 0xCAF3 cinta_error para la cinta y se vuelve a la llamada, como si hubiera cargado
+D 0xCAFB 0xCB00 resto_CAFB Cinco bytes de sobra, detras del ultimo ret
+C 0xC9DA la pila, debajo de las variables del BASIC
+C 0xC9DD primer fichero: CABE, la pantalla de carga
+C 0xC9E0 SCREEN 2
+C 0xC9E5 FORCLR
+C 0xC9E8 tinta blanca
+C 0xC9EB fondo negro
+C 0xC9EE borde negro
+C 0xC9F3 registro 1 del VDP
+C 0xC9F5 pantalla puesta, interrupcion y sprites de 16x16
+C 0xC9FA registro 2
+C 0xC9FC tabla de nombres en 0x1800
+C 0xCA01 registro 5
+C 0xCA03 atributos de sprite en 0x1B00
+C 0xCA08 la pantalla de carga, ya colocada
+C 0xCA0B a buscar RAM
+C 0xCA0D donde ha quedado CABE
+C 0xCA10 tabla de formas
+C 0xCA13 6144 bytes
+C 0xCA19 tabla de colores
+C 0xCA1C 768 casillas
+C 0xCA1F un color por casilla
+C 0xCA22 casillas que faltan
+C 0xCA23 las ocho lineas de la casilla, iguales
+C 0xCA26 el color
+C 0xCA30 casilla siguiente
+C 0xCA39 que ranura tiene cada pagina
+C 0xCA3B para volver a empezar desde aqui
+C 0xCA3C pagina 1 en la ranura 1
+C 0xCA43 escribe
+C 0xCA46 y lee
+C 0xCA4A si coincide, es RAM
+C 0xCA4D pagina 1 en la ranura 2
+C 0xCA5D pagina 1 en la ranura 3, ya sin probar
+C 0xCA61 CAMEL1, a 0x4100
+C 0xCA64 CAMEL2, a 0xA000
+C 0xCA67 la musica, con la pantalla de carga puesta
+C 0xCA70 todo negro
+C 0xCA7B y sin formas
+C 0xCA80 el juego sale con ret desde cualquier sitio: la pila, de nuevo
+C 0xCA83 menu y partida: vuelve sin vidas, con F1 o al acabar la demostracion
+C 0xCA86 pone las tres voces al principio y engancha musica_int
+C 0xCA89 quita los sprites
+C 0xCA8C las formas de una vez y los colores repetidos ocho veces
+C 0xCA8F 100 vueltas de dos cuadros
+C 0xCA97 por si hay error
+C 0xCA9B se salta la cabecera
+C 0xCA9E las direcciones: HL = largo, DE = destino
+C 0xCAA1 un byte en A
+C 0xCAAB para la cinta
+C 0xCAB0 espera el tono de guia
+C 0xCAB3 diez
+C 0xCAB5 un byte en A
+C 0xCAB9 uno distinto: vuelta a contar
+C 0xCABD las seis letras del nombre
+C 0xCABF un byte en A
+C 0xCAC7 espera el tono de guia
+C 0xCACA tres palabras
+C 0xCACC un byte en A
+C 0xCACF primero el byte bajo
+C 0xCAD0 un byte en A
+C 0xCAD7 la de ejecucion no se usa
+C 0xCAD8 final
+C 0xCAD9 principio
+C 0xCADD largo
